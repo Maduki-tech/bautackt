@@ -2,13 +2,13 @@
 
 Business case, competitors, pricing, and GTM: vault page `~/vault/business/ideas/Handwerk Field App.md`. Read it only for market or pricing questions.
 
-**Status: Phase 0 (pre-sell).** Production code starts only after the pre-sell reaches 10 deposits. Until then, build only throwaway prototypes and mockups.
+**Status: Phase 0 (pre-sell).** Production code starts only after enough confirmed waitlist signups (threshold not set yet, see `docs/adr/0001-free-waitlist-after-demo.md`). Until then, build only throwaway prototypes and mockups.
 
 ## Repo layout
 
 | Path | What |
 |---|---|
-| `site/` | Phase 0 pre-sell: landing page (`/`) and clickable demo (`/demo/`). Next.js static export, deployed by uploading `site/out/` to Hostinger. Deposit button reads `NEXT_PUBLIC_STRIPE_DEPOSIT_URL` (Stripe Payment Link) at build time. Read `site/AGENTS.md` before touching Next.js code. |
+| `site/` | Phase 0 pre-sell: landing page (`/`), clickable demo (`/demo/`) ending in the waitlist form, and double opt-in confirmation (`/bestaetigen/`). Next.js on Vercel (`fra1`), Neon Postgres for signups (`site/db/schema.sql`), Resend for the confirmation email. Env vars are listed in `site/.env.example`; without them signups are logged to the terminal. Read `site/AGENTS.md` before touching Next.js code. |
 
 The Phase 1 app gets its own top-level folder once the stack is decided.
 

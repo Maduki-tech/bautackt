@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { WaitlistForm } from "../waitlist-form";
 
 type Screen = "jobs" | "timer" | "report" | "invoice" | "sent";
 
@@ -181,12 +182,17 @@ export function DemoPhone() {
         )}
 
         {screen === "sent" && (
-          <div className="my-auto text-center">
-            <p className="text-5xl">✓</p>
-            <h2 className="mt-4 text-xl font-bold">Auftrag abgeschlossen</h2>
+          <div className="my-auto overflow-y-auto text-center">
+            <p className="text-4xl">✓</p>
+            <h2 className="mt-2 text-xl font-bold">Auftrag abgeschlossen</h2>
             <p className="mt-2 text-sm text-slate-500">
               Rechnung liegt im Postausgang und geht raus, sobald das Handy wieder Netz hat. Für den Steuerberater ist sie im DATEV-Export.
             </p>
+            <div className="mt-6 border-t border-slate-200 pt-5">
+              <p className="font-semibold">So soll es bei dir laufen?</p>
+              <p className="mt-1 mb-4 text-sm text-slate-500">Trag dich ein, wir melden uns zum Start.</p>
+              <WaitlistForm />
+            </div>
             <button
               onClick={() => {
                 setScreen("jobs");
@@ -195,7 +201,7 @@ export function DemoPhone() {
                 setSigned(false);
                 setPending(0);
               }}
-              className="mt-8 text-sm font-semibold text-orange-600"
+              className="mt-4 text-sm font-semibold text-orange-600"
             >
               Demo neu starten
             </button>

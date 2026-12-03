@@ -1,10 +1,8 @@
 import type { NextConfig } from "next";
 
-// Static export for plain file hosting (Hostinger). cacheComponents/partialPrefetching are unsupported with export.
+// Deployed on Vercel (fra1, see vercel.json). Server actions handle the waitlist.
 const nextConfig: NextConfig = {
-  output: "export",
   trailingSlash: true,
-  images: { unoptimized: true },
   turbopack: {
     rules: {
       "*.css": {
