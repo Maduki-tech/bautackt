@@ -1,0 +1,411 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T14:17:38+00:00",
+  "title": "Design System: Bautackt",
+  "extensions": {
+    "colorMeta": {
+      "signal": {
+        "role": "primary",
+        "displayName": "Signal Red",
+        "canonical": "#d8141e",
+        "tonalRamp": [
+          "#2f0e10",
+          "#5e1216",
+          "#901319",
+          "#c3141c",
+          "#eb2e37",
+          "#ec797f",
+          "#efbec0",
+          "#f8eded"
+        ]
+      },
+      "signal-dark": {
+        "role": "primary",
+        "displayName": "Pressed Red",
+        "canonical": "#b00f18",
+        "tonalRamp": [
+          "#2f0e10",
+          "#5e1216",
+          "#901319",
+          "#c3141c",
+          "#eb2e37",
+          "#ec797f",
+          "#efbec0",
+          "#f8eded"
+        ]
+      },
+      "ok": {
+        "role": "tertiary",
+        "displayName": "Passed Green",
+        "canonical": "#1c7a45",
+        "tonalRamp": [
+          "#122b1d",
+          "#1c5534",
+          "#22814c",
+          "#29ad63",
+          "#45d483",
+          "#87dead",
+          "#c4e9d4",
+          "#eef6f2"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Anthracite",
+        "canonical": "#16191c",
+        "tonalRamp": [
+          "#1c1f21",
+          "#33383d",
+          "#4a5259",
+          "#606b76",
+          "#818c98",
+          "#abb2ba",
+          "#d3d6d9",
+          "#f2f2f3"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Case Grey",
+        "canonical": "#1f2327",
+        "tonalRamp": [
+          "#1c1f21",
+          "#33383d",
+          "#4a5259",
+          "#606b76",
+          "#818c98",
+          "#abb2ba",
+          "#d3d6d9",
+          "#f2f2f3"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Panel Grey",
+        "canonical": "#2a2f34",
+        "tonalRamp": [
+          "#1c1f21",
+          "#33383d",
+          "#4a5259",
+          "#606b76",
+          "#818c98",
+          "#abb2ba",
+          "#d3d6d9",
+          "#f2f2f3"
+        ]
+      },
+      "steel": {
+        "role": "neutral",
+        "displayName": "Steel",
+        "canonical": "#3b4248",
+        "tonalRamp": [
+          "#1c1f21",
+          "#33383d",
+          "#4a5259",
+          "#606b76",
+          "#818c98",
+          "#abb2ba",
+          "#d3d6d9",
+          "#f2f2f3"
+        ]
+      },
+      "soft": {
+        "role": "neutral",
+        "displayName": "Slate Text",
+        "canonical": "#4f5861",
+        "tonalRamp": [
+          "#1c1f21",
+          "#33383d",
+          "#4a5259",
+          "#606b76",
+          "#818c98",
+          "#abb2ba",
+          "#d3d6d9",
+          "#f2f2f3"
+        ]
+      },
+      "mute": {
+        "role": "neutral",
+        "displayName": "Muted Text",
+        "canonical": "#a3abb3",
+        "tonalRamp": [
+          "#1c1f21",
+          "#33383d",
+          "#4a5259",
+          "#606b76",
+          "#818c98",
+          "#abb2ba",
+          "#d3d6d9",
+          "#f2f2f3"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#d4d8dc",
+        "tonalRamp": [
+          "#1c1f21",
+          "#33383d",
+          "#4a5259",
+          "#606b76",
+          "#818c98",
+          "#abb2ba",
+          "#d3d6d9",
+          "#f2f2f3"
+        ]
+      },
+      "shop": {
+        "role": "neutral",
+        "displayName": "Workshop Grey",
+        "canonical": "#eef0f2",
+        "tonalRamp": [
+          "#1c1f21",
+          "#33383d",
+          "#4a5259",
+          "#606b76",
+          "#818c98",
+          "#abb2ba",
+          "#d3d6d9",
+          "#f2f2f3"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#1c1f21",
+          "#33383d",
+          "#4a5259",
+          "#606b76",
+          "#818c98",
+          "#abb2ba",
+          "#d3d6d9",
+          "#f2f2f3"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero headline only, two lines, one red phrase."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "One per band, short declarative sentence."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Step titles beside a red tabular number."
+      },
+      "title-sm": {
+        "displayName": "Title Sm",
+        "purpose": "Ruled list items and FAQ questions."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Years and key numbers in signal red, tabular."
+      },
+      "body-lg": {
+        "displayName": "Body Lg",
+        "purpose": "Band sub copy."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Step text and list descriptions."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase spec-strip terms only."
+      },
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "BAUTACKT in header, footer, phone status bar."
+      }
+    },
+    "shadows": [
+      {
+        "name": "device",
+        "value": "0 2px 4px rgb(0 0 0 / 0.3), 0 32px 60px -28px rgb(0 0 0 / 0.7)",
+        "purpose": "Demo phone frame only; every other surface is flat."
+      }
+    ],
+    "motion": [
+      {
+        "name": "color-shift",
+        "value": "150ms cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Hover color changes on buttons and links (transition-colors)."
+      },
+      {
+        "name": "toggle-rotate",
+        "value": "200ms cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "FAQ plus icon rotating 45 degrees on open."
+      },
+      {
+        "name": "focus-ring",
+        "value": "outline: 3px solid #d8141e; outline-offset: 3px",
+        "purpose": "Global focus-visible treatment."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "scroll-behavior: auto",
+        "purpose": "Smooth anchor scrolling is disabled under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary-big",
+      "description": "The one primary action: signal red, square, heavy, trailing arrow.",
+      "html": "<a href=\"#\" class=\"ds-btn-primary\">Demo starten <svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"square\" aria-hidden=\"true\"><path d=\"M4 12h15m-6-6 6 6-6 6\"/></svg></a>",
+      "css": ".ds-btn-primary { font-family: Archivo, ui-sans-serif, system-ui, sans-serif; display: inline-flex; align-items: center; gap: 12px; background: var(--color-signal, #d8141e); color: #fff; font-weight: 700; font-size: 1.125rem; padding: 1.125rem 2rem; border: 0; border-radius: 0; text-decoration: none; transition: background-color 150ms; } .ds-btn-primary:hover, .ds-btn-primary:active { background: var(--color-signal-dark, #b00f18); } .ds-btn-primary:focus-visible { outline: 3px solid #d8141e; outline-offset: 3px; }"
+    },
+    {
+      "name": "Button on Signal Band",
+      "kind": "button",
+      "refersTo": "button-on-signal",
+      "description": "Primary action placed on the red closing band switches to an ink fill.",
+      "html": "<div class=\"ds-signal-band\"><a href=\"#\" class=\"ds-btn-ink\">Demo starten <svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"square\" aria-hidden=\"true\"><path d=\"M4 12h15m-6-6 6 6-6 6\"/></svg></a></div>",
+      "css": ".ds-signal-band { background: #d8141e; padding: 32px; } .ds-btn-ink { font-family: Archivo, ui-sans-serif, system-ui, sans-serif; display: inline-flex; align-items: center; gap: 12px; background: #16191c; color: #fff; font-weight: 700; font-size: 1.125rem; padding: 1.125rem 2rem; border-radius: 0; text-decoration: none; transition: background-color 150ms; } .ds-btn-ink:hover { background: #000; } .ds-btn-ink:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary in-app action: 2px ink border that fills ink on hover.",
+      "html": "<button class=\"ds-btn-outline\">Ausstempeln &amp; Bericht</button>",
+      "css": ".ds-btn-outline { font-family: Archivo, ui-sans-serif, system-ui, sans-serif; background: #fff; color: #16191c; border: 2px solid #16191c; border-radius: 0; padding: 1rem 1.5rem; font-weight: 700; font-size: 1rem; cursor: pointer; } .ds-btn-outline:hover { background: #16191c; color: #fff; } .ds-btn-outline:focus-visible { outline: 3px solid #d8141e; outline-offset: 3px; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Square hairline field with bold label above; ink border on focus, red caret.",
+      "html": "<label class=\"ds-label\">E-Mail<input class=\"ds-input\" type=\"email\" placeholder=\"name@betrieb.de\"></label>",
+      "css": ".ds-label { font-family: Archivo, ui-sans-serif, system-ui, sans-serif; display: block; font-size: 0.875rem; font-weight: 700; color: #16191c; max-width: 320px; } .ds-input { font-family: Archivo, ui-sans-serif, system-ui, sans-serif; display: block; width: 100%; margin-top: 4px; border: 1px solid #d4d8dc; background: #fff; padding: 0.625rem; font-size: 1rem; font-weight: 400; border-radius: 0; caret-color: #d8141e; box-sizing: border-box; } .ds-input:hover { border-color: #4f5861; } .ds-input:focus { border-color: #16191c; outline: none; } .ds-input:focus-visible { outline: 3px solid #d8141e; outline-offset: 3px; }"
+    },
+    {
+      "name": "Header",
+      "kind": "nav",
+      "refersTo": "header",
+      "description": "Sticky anthracite bar: wordmark, muted anchor links, red primary at the end.",
+      "html": "<header class=\"ds-header\"><a href=\"#\" class=\"ds-wordmark\">Bautackt</a><nav class=\"ds-nav\"><a href=\"#\">Ablauf</a><a href=\"#\">E-Rechnung</a><a href=\"#\">Fragen</a><a href=\"#\" class=\"ds-nav-cta\">Demo starten <svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"square\" aria-hidden=\"true\"><path d=\"M4 12h15m-6-6 6 6-6 6\"/></svg></a></nav></header>",
+      "css": ".ds-header { font-family: Archivo, ui-sans-serif, system-ui, sans-serif; display: flex; align-items: center; justify-content: space-between; height: 64px; padding: 0 32px; background: #16191c; border-bottom: 1px solid #3b4248; } .ds-wordmark { color: #fff; font-weight: 800; font-size: 1.25rem; text-transform: uppercase; letter-spacing: 0.04em; text-decoration: none; } .ds-nav { display: flex; align-items: center; gap: 28px; font-size: 0.95rem; font-weight: 500; } .ds-nav a { color: #a3abb3; text-decoration: none; } .ds-nav a:hover { color: #fff; } .ds-nav .ds-nav-cta { display: inline-flex; align-items: center; gap: 12px; background: #d8141e; color: #fff; font-weight: 700; padding: 0.625rem 1.25rem; transition: background-color 150ms; } .ds-nav .ds-nav-cta:hover { background: #b00f18; color: #fff; } .ds-nav a:focus-visible { outline: 3px solid #d8141e; outline-offset: 3px; }"
+    },
+    {
+      "name": "Spec Strip",
+      "kind": "custom",
+      "refersTo": "spec-cell",
+      "description": "Product facts as a definition list on workshop grey, divided by hairlines.",
+      "html": "<dl class=\"ds-spec\"><div><dt>Gemacht für</dt><dd>SHK-Betriebe, 1 bis 10 Leute</dd></div><div><dt>Ohne Netz</dt><dd>Alles wird zuerst auf dem Handy gespeichert</dd></div><div><dt>Export</dt><dd>DATEV für den Steuerberater</dd></div></dl>",
+      "css": ".ds-spec { font-family: Archivo, ui-sans-serif, system-ui, sans-serif; display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; background: #eef0f2; color: #16191c; border-bottom: 1px solid #d4d8dc; } .ds-spec > div { padding: 24px; } .ds-spec > div + div { border-left: 1px solid #d4d8dc; } .ds-spec dt { font-size: 0.875rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: #4f5861; } .ds-spec dd { margin: 6px 0 0; font-size: 1.125rem; font-weight: 600; line-height: 1.375; }"
+    },
+    {
+      "name": "Numbered Step",
+      "kind": "card",
+      "refersTo": "example-chip",
+      "description": "Sequence item under a 4px ink rule: red tabular number, heavy title, slate text, example chip.",
+      "html": "<div class=\"ds-step\"><h3><span>1</span>Stempeln</h3><p>Ein Tipp beim Kunden, die Zeit läuft pro Auftrag.</p><p class=\"ds-chip\"><b>Beispiel:</b> 08:02 eingestempelt · Wartung Gasbrennwertkessel</p></div>",
+      "css": ".ds-step { font-family: Archivo, ui-sans-serif, system-ui, sans-serif; max-width: 280px; border-top: 4px solid #16191c; padding-top: 20px; color: #16191c; } .ds-step h3 { display: flex; align-items: baseline; gap: 12px; margin: 0; font-size: 1.5rem; font-weight: 800; letter-spacing: -0.01em; } .ds-step h3 span { color: #d8141e; font-variant-numeric: tabular-nums; } .ds-step p { margin: 12px 0 0; line-height: 1.625; color: #4f5861; } .ds-step .ds-chip { margin-top: 20px; background: #eef0f2; padding: 10px 12px; font-size: 0.875rem; } .ds-step .ds-chip b { color: #16191c; font-weight: 600; }"
+    },
+    {
+      "name": "Ruled List on Dark",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Reliability promises on anthracite: steel hairlines, red check, bold title, muted text.",
+      "html": "<ul class=\"ds-ruled\"><li><h3><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"square\" aria-hidden=\"true\"><path d=\"m5 12 5 5L20 7\"/></svg>Läuft ohne Netz.</h3><p>Jeder Eintrag landet zuerst auf dem Handy.</p></li><li><h3><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"square\" aria-hidden=\"true\"><path d=\"m5 12 5 5L20 7\"/></svg>Verliert nichts.</h3><p>Übersteht App-Absturz und Neustart.</p></li></ul>",
+      "css": ".ds-ruled { font-family: Archivo, ui-sans-serif, system-ui, sans-serif; list-style: none; margin: 0; padding: 0 24px; background: #1f2327; color: #fff; } .ds-ruled li { display: grid; grid-template-columns: 14rem 1fr; gap: 32px; padding: 28px 0; border-bottom: 1px solid #3b4248; } .ds-ruled li:first-child { border-top: 1px solid #3b4248; } .ds-ruled h3 { display: flex; gap: 12px; margin: 0; font-size: 1.25rem; font-weight: 700; } .ds-ruled h3 svg { color: #d8141e; flex-shrink: 0; margin-top: 4px; } .ds-ruled p { margin: 0; color: #a3abb3; line-height: 1.625; }"
+    },
+    {
+      "name": "FAQ Row",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Native details under a 4px ink rule; red plus rotates 45 degrees when open.",
+      "html": "<div class=\"ds-faq\"><details><summary>Was kostet die Warteliste?<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" aria-hidden=\"true\"><path d=\"M12 4v16M4 12h16\"/></svg></summary><p>Nichts. Du trägst dich mit deiner E-Mail ein.</p></details></div>",
+      "css": ".ds-faq { font-family: Archivo, ui-sans-serif, system-ui, sans-serif; border-top: 4px solid #16191c; color: #16191c; max-width: 560px; } .ds-faq details { border-bottom: 1px solid #d4d8dc; } .ds-faq summary { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 24px 0; font-size: 1.25rem; font-weight: 700; cursor: pointer; list-style: none; } .ds-faq summary::-webkit-details-marker { display: none; } .ds-faq summary svg { color: #d8141e; flex-shrink: 0; transition: transform 200ms; } .ds-faq details[open] summary svg { transform: rotate(45deg); } .ds-faq summary:focus-visible { outline: 3px solid #d8141e; outline-offset: 3px; } .ds-faq p { margin: -8px 0 0; padding-bottom: 24px; font-size: 1.125rem; line-height: 1.625; color: #4f5861; }"
+    },
+    {
+      "name": "Validation Banner",
+      "kind": "chip",
+      "refersTo": "status-valid",
+      "description": "Earned green: shown only after an invoice passed validation.",
+      "html": "<div class=\"ds-valid\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"square\" aria-hidden=\"true\"><path d=\"m5 12 5 5L20 7\"/></svg> ZUGFeRD 2.3 (EN 16931) geprüft, gültig</div>",
+      "css": ".ds-valid { font-family: Archivo, ui-sans-serif, system-ui, sans-serif; display: flex; align-items: center; gap: 8px; max-width: 320px; background: #1c7a45; color: #fff; padding: 12px; font-size: 0.875rem; font-weight: 600; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Tool Case",
+    "overview": "Bautackt dresses like the gear a Meister already trusts: a dark anthracite case, one red signal, and the facts printed on it like a spec plate. The register is Würth, Hilti, Festool. It sells reliability by looking reliable: heavy plain statements, square edges, information set as data rather than decoration. Nothing on the surface is playful, soft, or ornamental.\n\nPages alternate full-bleed bands between anthracite (ink, ink-2) and workshop light (shop grey, white). Each band carries one heavy headline, one sentence of sub, and one structured block: a spec strip, a numbered sequence, a ruled list, a table. Thick 4px rules mark the start of every sequence; 1px hairlines divide its rows. The only image is the product itself, a live clickable phone running the real flow.\n\nRed is a tool, not a mood. It marks the one primary action on a screen, the key emphasis in a headline, step numbers, and deadline years. Green appears only as proof that something passed (a valid invoice, a confirmed signup).",
+    "keyCharacteristics": [
+      "Anthracite and workshop grey bands, full bleed, no gradients.",
+      "One signal red for action and emphasis; green only for passed checks.",
+      "Archivo at 800 for every headline, tight negative tracking.",
+      "Square corners everywhere except the device frame.",
+      "4px rules open sequences; 1px hairlines separate rows.",
+      "Facts set as definition lists and tables, never as cards."
+    ],
+    "rules": [
+      {
+        "name": "The One Signal Rule",
+        "body": "Red marks action or the single most important fact in a block. Red fills belong to the primary action (and the one closing band that leads to it); red text emphasis is limited to one phrase per headline.",
+        "section": "colors"
+      },
+      {
+        "name": "The Earned Green Rule",
+        "body": "Green means \"checked and passed\". If nothing was validated, it is not green.",
+        "section": "colors"
+      },
+      {
+        "name": "The Heavy Statement Rule",
+        "body": "Every headline is Archivo 800 with negative tracking. No light or medium display weights.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Rule",
+        "body": "Numbers that carry meaning (steps, years, timers, euro amounts) use tabular figures.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Case Rule",
+        "body": "Surfaces never float. To separate a panel, step it one shade on the anthracite ladder or draw a hairline.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Ruled Sequence Rule",
+        "body": "A sequence starts with a 4px rule and divides its rows with 1px hairlines. No boxes around items.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do open every sequence, table, and FAQ with a 4px ink rule (signal on dark) and divide rows with 1px hairlines.",
+      "Do reserve red fills for the primary action and the single closing band; one red phrase per headline at most.",
+      "Do set years, step numbers, timers, and amounts in tabular figures.",
+      "Do alternate dark and light bands and step dark panels along ink, ink-2, ink-3.",
+      "Do show the product itself as proof, with real SHK data (Wartung Gasbrennwertkessel, Thermostatventile)."
+    ],
+    "donts": [
+      "Don't round corners on anything except the device frame.",
+      "Don't add drop shadows to panels, buttons, or cards; the device shadow is the only one.",
+      "Don't use gradients, glass, blur, or pastel tints.",
+      "Don't put list items in boxed cards; use rules and hairlines.",
+      "Don't use green for anything that was not checked and passed.",
+      "Don't bring back the hand-drawn, marker-and-magnet look of the rejected first round; this world replaced it."
+    ]
+  }
+}

@@ -1,5 +1,45 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-archivo);
+}
+
+@theme {
+  --color-ink: #16191c;
+  --color-ink-2: #1f2327;
+  --color-ink-3: #2a2f34;
+  --color-steel: #3b4248;
+  --color-mute: #a3abb3;
+  --color-shop: #eef0f2;
+  --color-line: #d4d8dc;
+  --color-soft: #4f5861;
+  --color-signal: #d8141e;
+  --color-signal-dark: #b00f18;
+  --color-ok: #1c7a45;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scrollbar-color: var(--color-steel) var(--color-ink);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  ::selection {
+    background: var(--color-signal);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-signal);
+    outline-offset: 3px;
+  }
+  input,
+  select,
+  textarea {
+    caret-color: var(--color-signal);
+    accent-color: var(--color-signal);
+  }
 }

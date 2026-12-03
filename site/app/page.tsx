@@ -1,53 +1,61 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { Arrow, ButtonLink, Check, Footer, Header } from "./chrome";
 import { ContactLink } from "./contact-link";
+import { DemoPhone } from "./demo/demo-phone";
+
+const specs = [
+  { k: "Gemacht für", v: "SHK-Betriebe, 1 bis 10 Leute" },
+  { k: "Ohne Netz", v: "Alles wird zuerst auf dem Handy gespeichert" },
+  { k: "E-Rechnung", v: "ZUGFeRD und XRechnung, geprüft vor dem Versand" },
+  { k: "Export", v: "DATEV für den Steuerberater" },
+];
 
 const steps = [
   {
     title: "Stempeln",
-    text: "Ein Tipp beim Kunden, Zeit läuft pro Auftrag. Pause und Korrektur mit Protokoll.",
-    icon: <path d="M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />,
+    text: "Ein Tipp beim Kunden, die Zeit läuft pro Auftrag. Pausen und Korrekturen werden protokolliert.",
+    detail: "08:02 eingestempelt · Wartung Gasbrennwertkessel",
   },
   {
     title: "Baustellenbericht",
-    text: "Fotos, Notiz, verbautes Material, Unterschrift vom Kunden. Fertig als PDF.",
-    icon: <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2m-6 9 2 2 4-4" />,
+    text: "Fotos, Notiz, verbautes Material und die Unterschrift vom Kunden. Fertig als PDF, noch beim Kunden.",
+    detail: "3 Fotos · 2 Positionen Material · unterschrieben",
   },
   {
     title: "E-Rechnung",
-    text: "ZUGFeRD / XRechnung aus Zeit und Material, geprüft und per E-Mail raus.",
-    icon: <path d="M14 3v4a1 1 0 0 0 1 1h4M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2ZM9 13h6M9 17h4" />,
+    text: "Aus Zeit und Material wird die Rechnung. Der Validator prüft sie, erst dann geht sie per E-Mail raus.",
+    detail: "XRechnung RE-2026-0412 · gültig",
   },
   {
     title: "DATEV-Export",
-    text: "Sauberer Export für den Steuerberater, GoBD-konform archiviert.",
-    icon: <path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 10l5 5 5-5M12 15V3" />,
+    text: "Am Monatsende ein sauberer Export für den Steuerberater. Verschickte Rechnungen bleiben unverändert archiviert.",
+    detail: "Export November · GoBD-archiviert",
   },
 ];
 
 const promises = [
   {
-    title: "Läuft ohne Netz",
-    text: "Jeder Eintrag landet zuerst auf dem Handy. Keller, Neubau, Funkloch: Die App arbeitet weiter und synchronisiert, sobald wieder Empfang da ist.",
-    icon: <path d="M3 3l18 18M8.5 16.5a5 5 0 0 1 7 0M5 12.9a10 10 0 0 1 5.2-2.8M19 12.9a10 10 0 0 0-2.2-1.6M2 8.8a15 15 0 0 1 4.2-2.6M22 8.8A15 15 0 0 0 10.7 5M12 20h.01" />,
+    title: "Läuft ohne Netz.",
+    text: "Heizungskeller, Neubau, Funkloch: Jeder Eintrag landet zuerst auf dem Handy und wird synchronisiert, sobald wieder Empfang da ist.",
   },
   {
-    title: "Nichts geht verloren",
-    text: "Ein Stempel oder Bericht übersteht App-Absturz, Neustart und Tage ohne Empfang. Oben im Bild siehst du immer, was schon synchronisiert ist.",
-    icon: <path d="M12 3 4 6v6c0 5 3.4 8.3 8 9 4.6-.7 8-4 8-9V6l-8-3Zm-3 9 2 2 4-4" />,
+    title: "Verliert nichts.",
+    text: "Ein Stempel oder Bericht übersteht App-Absturz, Neustart und Tage ohne Empfang. Oben im Bild steht immer, was schon im Büro angekommen ist.",
   },
   {
-    title: "Rechnung geprüft, bevor sie rausgeht",
-    text: "Jede E-Rechnung läuft vor dem Versand durch den Validator. Eine fehlerhafte Datei verlässt die App nicht.",
-    icon: <path d="M9 12l2 2 4-4M7.8 4.7a3.4 3.4 0 0 0 1.9-.8 3.4 3.4 0 0 1 4.6 0c.5.5 1.2.7 1.9.8a3.4 3.4 0 0 1 3.1 3.1c.1.7.3 1.4.8 1.9a3.4 3.4 0 0 1 0 4.6c-.5.5-.7 1.2-.8 1.9a3.4 3.4 0 0 1-3.1 3.1c-.7.1-1.4.3-1.9.8a3.4 3.4 0 0 1-4.6 0 3.4 3.4 0 0 0-1.9-.8 3.4 3.4 0 0 1-3.1-3.1c-.1-.7-.3-1.4-.8-1.9a3.4 3.4 0 0 1 0-4.6c.5-.5.7-1.2.8-1.9a3.4 3.4 0 0 1 3.1-3.1Z" />,
+    title: "Schickt nur gültige Rechnungen.",
+    text: "Jede E-Rechnung wird vor dem Versand geprüft. Eine fehlerhafte Datei verlässt die App nicht.",
+  },
+  {
+    title: "Ändert nichts im Nachhinein.",
+    text: "Verschickte Rechnungen bleiben, wie sie sind. Korrekturen kommen als neue Rechnung, mit Protokoll, so wie es die GoBD verlangt.",
   },
 ];
 
-const facts = [
-  { value: "< 60 s", label: "Auftrag abschließen" },
-  { value: "2027 / 2028", label: "E-Rechnungspflicht B2B" },
-  { value: "ZUGFeRD + XRechnung", label: "geprüft vor Versand" },
-  { value: "DE / EU", label: "Serverstandort" },
+const deadlines = [
+  { year: "Seit 2025", text: "Jeder Betrieb muss E-Rechnungen empfangen können.", now: true },
+  { year: "2027", text: "Betriebe über 800.000 € Umsatz schicken Rechnungen an Firmenkunden nur noch als E-Rechnung." },
+  { year: "2028", text: "Das gilt für alle Betriebe. Eine PDF per E-Mail ist dann keine gültige Rechnung mehr." },
 ];
 
 const faqs = [
@@ -71,209 +79,157 @@ const faqs = [
 
 export default function Home() {
   return (
-    <main className="flex-1">
-      <header className="sticky top-0 z-20 border-b border-white/10 bg-slate-950/85 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3">
-          <Link href="/" className="flex items-center gap-2 font-bold text-white">
-            <span className="grid h-8 w-8 place-items-center rounded-lg bg-orange-500 text-sm">B</span>
-            Bautackt
-          </Link>
-          <nav className="flex items-center gap-6 text-sm text-slate-300">
-            <a href="#ablauf" className="hidden hover:text-white sm:inline">Ablauf</a>
-            <a href="#offline" className="hidden hover:text-white sm:inline">Offline</a>
-            <a href="#fragen" className="hidden hover:text-white sm:inline">Fragen</a>
-            <Link href="/demo/" className="rounded-lg bg-white/10 px-4 py-2 font-semibold text-white hover:bg-white/20">
-              Demo
-            </Link>
-          </nav>
-        </div>
-      </header>
-
-      <section className="relative overflow-hidden bg-slate-950 text-white">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(249,115,22,0.25),transparent_55%)]" />
-        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:linear-gradient(to_bottom,black,transparent)]" />
-        <div className="relative mx-auto grid max-w-6xl items-center gap-16 px-6 py-20 md:py-28 lg:grid-cols-[1.15fr_1fr]">
-          <div>
-            <p className="inline-flex items-center gap-2 rounded-full border border-orange-400/30 bg-orange-400/10 px-3 py-1 text-sm font-medium text-orange-300">
-              <span className="h-1.5 w-1.5 rounded-full bg-orange-400" />
-              Für SHK-Betriebe mit 1 bis 10 Leuten
-            </p>
-            <h1 className="mt-6 text-4xl font-bold leading-[1.1] tracking-tight md:text-6xl">
-              Stempeln, Baustellenbericht, <span className="text-orange-400">E&#8209;Rechnung</span> in einer App.
-            </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-300">
-              Funktioniert auch im Heizungskeller ohne Netz. Auftrag in unter 60 Sekunden abschließen, Rechnung geht geprüft raus.
-            </p>
-            <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
-              <DemoButton />
-              <a href="#ablauf" className="px-2 py-4 text-center font-semibold text-slate-300 hover:text-white">
-                So funktioniert&apos;s ↓
-              </a>
-            </div>
-            <p className="mt-4 text-sm text-slate-400">2 Minuten im Browser, ohne Anmeldung. Danach kannst du dich auf die Warteliste setzen.</p>
-          </div>
-          <PhoneMockup />
-        </div>
-      </section>
-
-      <section className="border-b border-slate-200 bg-white">
-        <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-y-8 px-6 py-10 md:grid-cols-4">
-          {facts.map((f) => (
-            <div key={f.label} className="flex flex-col text-center md:border-l md:border-slate-200 md:first:border-l-0">
-              <dt className="order-2 mt-1 text-sm text-slate-500">{f.label}</dt>
-              <dd className="text-xl font-bold text-slate-900 md:text-2xl">{f.value}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
-
-      <section id="ablauf" className="scroll-mt-16 mx-auto max-w-6xl px-6 py-24">
-        <SectionLabel>Ablauf</SectionLabel>
-        <h2 className="mt-3 text-3xl font-bold tracking-tight md:text-4xl">Vom Einsatz zur Rechnung</h2>
-        <p className="mt-4 max-w-2xl text-lg text-slate-600">Ein durchgehender Weg ohne Zettel, ohne doppeltes Abtippen am Abend.</p>
-        <ol className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-          {steps.map((s, i) => (
-            <li key={s.title} className="group relative rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-orange-300 hover:shadow-lg">
-              <div className="flex items-center justify-between">
-                <Icon className="h-11 w-11 rounded-xl bg-orange-50 p-2.5 text-orange-600">{s.icon}</Icon>
-                <span className="text-4xl font-bold text-slate-100 group-hover:text-orange-100">{String(i + 1).padStart(2, "0")}</span>
+    <>
+      <Header />
+      <main className="flex-1">
+        {/* Hero: claim left, the working demo right. */}
+        <section className="bg-ink text-white">
+          <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-14 md:px-8 md:py-20 lg:grid-cols-[1fr_auto] lg:gap-20">
+            <div>
+              <h1 className="max-w-3xl text-[2.75rem] font-extrabold leading-[1.02] tracking-[-0.03em] md:text-7xl">
+                Die <span className="whitespace-nowrap">Baustellen-App,</span> die <span className="text-signal">nichts verliert.</span>
+              </h1>
+              <p className="mt-6 max-w-xl text-lg leading-relaxed text-mute md:text-xl">
+                Stempeln, Baustellenbericht, E-Rechnung und DATEV-Export für SHK-Betriebe. Funktioniert auch im Heizungskeller ohne Netz.
+              </p>
+              <div id="start" className="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-7">
+                <ButtonLink href="/demo/" big>Demo starten</ButtonLink>
+                <Link href="#ablauf" className="inline-flex items-center gap-2 font-semibold text-white underline-offset-4 hover:underline">
+                  So läuft ein Auftrag
+                </Link>
               </div>
-              <h3 className="mt-5 text-lg font-semibold">{s.title}</h3>
-              <p className="mt-2 leading-relaxed text-slate-600">{s.text}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
+              <p className="mt-4 text-sm text-mute">2 Minuten im Browser, ohne Anmeldung. Danach kannst du dich auf die Warteliste setzen.</p>
+            </div>
+            <div className="flex justify-center bg-ink-3 px-4 py-8 sm:px-10 lg:py-10">
+              <DemoPhone preview />
+            </div>
+          </div>
+        </section>
 
-      <section id="offline" className="scroll-mt-16 bg-slate-50">
-        <div className="mx-auto max-w-6xl px-6 py-24">
-          <SectionLabel>Zuverlässigkeit</SectionLabel>
-          <h2 className="mt-3 max-w-2xl text-3xl font-bold tracking-tight md:text-4xl">Gebaut für den Keller, nicht fürs Büro</h2>
-          <div className="mt-12 grid gap-8 md:grid-cols-3">
-            {promises.map((p) => (
-              <div key={p.title}>
-                <Icon className="h-11 w-11 rounded-xl bg-slate-900 p-2.5 text-orange-400">{p.icon}</Icon>
-                <h3 className="mt-5 text-lg font-semibold">{p.title}</h3>
-                <p className="mt-2 leading-relaxed text-slate-600">{p.text}</p>
+        {/* Spec strip. */}
+        <section className="border-b border-line bg-shop">
+          <dl className="mx-auto grid max-w-7xl grid-cols-1 px-5 sm:grid-cols-2 md:px-8 lg:grid-cols-4">
+            {specs.map((s, i) => (
+              <div key={s.k} className={`py-6 lg:px-6 ${i > 0 ? "border-t border-line sm:border-t-0" : ""} ${i % 2 === 1 ? "sm:border-l sm:pl-6" : ""} ${i === 2 ? "lg:border-l" : ""} ${i === 0 ? "lg:pl-0" : ""} ${i >= 2 ? "sm:border-t lg:border-t-0" : ""} border-line`}>
+                <dt className="text-sm font-semibold uppercase tracking-[0.08em] text-soft">{s.k}</dt>
+                <dd className="mt-1.5 text-lg font-semibold leading-snug">{s.v}</dd>
               </div>
             ))}
-          </div>
-        </div>
-      </section>
+          </dl>
+        </section>
 
-      <section className="px-6 py-24">
-        <div className="relative mx-auto max-w-6xl overflow-hidden rounded-3xl bg-slate-950 px-8 py-16 text-white md:px-16">
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,rgba(249,115,22,0.3),transparent_60%)]" />
-          <div className="relative grid items-center gap-10 md:grid-cols-[1.5fr_1fr]">
+        {/* Flow. */}
+        <section id="ablauf" className="scroll-mt-16 bg-white">
+          <div className="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-28">
+            <h2 className="max-w-3xl text-4xl font-extrabold leading-[1.05] tracking-[-0.025em] md:text-5xl">
+              Ein Auftrag, ein Weg. Vom Keller bis zum Steuerberater.
+            </h2>
+            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-soft">
+              Kein Stundenzettel im Transporter, kein Bericht am Abend aus dem Gedächtnis, kein doppeltes Abtippen.
+            </p>
+            <ol className="mt-14 grid gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-4">
+              {steps.map((s, i) => (
+                <li key={s.title} className="border-t-4 border-ink pt-5">
+                  <h3 className="flex items-baseline gap-3 text-2xl font-extrabold tracking-[-0.01em]">
+                    <span className="tabular-nums text-signal">{i + 1}</span>
+                    {s.title}
+                  </h3>
+                  <p className="mt-3 leading-relaxed text-soft">{s.text}</p>
+                  <p className="mt-5 bg-shop px-3 py-2.5 text-sm text-soft">
+                    <span className="font-semibold text-ink">Beispiel:</span> {s.detail}
+                  </p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        {/* Reliability, on dark. */}
+        <section className="bg-ink-2 text-white">
+          <div className="mx-auto grid max-w-7xl gap-14 px-5 py-20 md:px-8 md:py-28 lg:grid-cols-[0.8fr_1.2fr]">
             <div>
-              <h2 className="text-3xl font-bold tracking-tight md:text-4xl">Erst ausprobieren, dann eintragen</h2>
-              <p className="mt-4 text-lg leading-relaxed text-slate-300">
-                Spiel einen Wartungsauftrag einmal komplett durch: einstempeln, Bericht mit Unterschrift, E-Rechnung. Wenn dir das gefällt, trägst du dich am Ende kostenlos auf die Warteliste ein.
+              <h2 className="text-4xl font-extrabold leading-[1.05] tracking-[-0.025em] md:text-5xl">Zuverlässig ist die Funktion.</h2>
+              <p className="mt-5 max-w-md text-lg leading-relaxed text-mute">
+                Andere Apps verlieren Stempel und Berichte, sobald das Netz weg ist. Bautackt ist von Anfang an für den Einsatz ohne Empfang gebaut.
               </p>
             </div>
-            <div className="md:justify-self-end">
-              <DemoButton />
-              <p className="mt-3 text-center text-sm text-slate-400">Kostenlos · ohne Anmeldung</p>
+            <ul className="divide-y divide-steel border-y border-steel">
+              {promises.map((p) => (
+                <li key={p.title} className="grid gap-2 py-7 md:grid-cols-[16rem_1fr] md:gap-8">
+                  <h3 className="flex items-start gap-3 text-xl font-bold">
+                    <Check className="mt-1 h-5 w-5 shrink-0 text-signal" />
+                    {p.title}
+                  </h3>
+                  <p className="leading-relaxed text-mute">{p.text}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* Deadline. */}
+        <section id="e-rechnung" className="scroll-mt-16 bg-shop">
+          <div className="mx-auto grid max-w-7xl gap-14 px-5 py-20 md:px-8 md:py-28 lg:grid-cols-[0.8fr_1.2fr]">
+            <div>
+              <h2 className="text-4xl font-extrabold leading-[1.05] tracking-[-0.025em] md:text-5xl">Die E-Rechnung kommt. Für jeden Betrieb.</h2>
+              <p className="mt-5 max-w-md text-lg leading-relaxed text-soft">
+                Rechnungen an Firmenkunden müssen bald als strukturierte Datei raus. Ob und ab wann es dich betrifft, klärt dein Steuerberater.
+              </p>
+            </div>
+            <ol className="border-t-4 border-ink">
+              {deadlines.map((d) => (
+                <li key={d.year} className="grid grid-cols-[7.5rem_1fr] items-baseline gap-6 border-b border-line py-6 md:grid-cols-[10rem_1fr]">
+                  <span className={`font-extrabold tabular-nums tracking-[-0.02em] ${d.now ? "text-2xl text-soft" : "text-4xl text-signal md:text-5xl"}`}>{d.year}</span>
+                  <span className="text-lg leading-snug">{d.text}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        {/* Closing call. */}
+        <section className="bg-signal text-white">
+          <div className="mx-auto flex max-w-7xl flex-col gap-8 px-5 py-16 md:px-8 md:py-20 lg:flex-row lg:items-center lg:justify-between">
+            <div>
+              <h2 className="text-4xl font-extrabold leading-[1.05] tracking-[-0.025em] md:text-5xl">Spiel einen Auftrag durch.</h2>
+              <p className="mt-4 max-w-2xl text-lg leading-relaxed text-white/90">
+                Einstempeln, Bericht mit Unterschrift, geprüfte E-Rechnung. Wenn es so bei dir laufen soll, trägst du dich am Ende kostenlos auf die Warteliste ein.
+              </p>
+            </div>
+            <Link href="/demo/" className="inline-flex shrink-0 items-center justify-center gap-3 bg-ink px-8 py-[1.125rem] text-lg font-bold text-white transition-colors hover:bg-black">
+              Demo starten
+              <Arrow />
+            </Link>
+          </div>
+        </section>
+
+        {/* FAQ. */}
+        <section id="fragen" className="scroll-mt-16 bg-white">
+          <div className="mx-auto grid max-w-7xl gap-12 px-5 py-20 md:px-8 md:py-28 lg:grid-cols-[0.8fr_1.2fr]">
+            <div>
+              <h2 className="text-4xl font-extrabold leading-[1.05] tracking-[-0.025em] md:text-5xl">Fragen</h2>
+              <p className="mt-5 text-lg leading-relaxed text-soft">
+                Noch etwas offen? Schreib mir direkt:{" "}
+                <ContactLink label="" className="font-semibold text-ink underline decoration-signal decoration-2 underline-offset-4" />
+              </p>
+            </div>
+            <div className="border-t-4 border-ink">
+              {faqs.map((f) => (
+                <details key={f.q} className="group border-b border-line">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-xl font-bold [&::-webkit-details-marker]:hidden">
+                    {f.q}
+                    <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0 text-signal transition-transform duration-200 group-open:rotate-45" fill="none" stroke="currentColor" strokeWidth={2.6} aria-hidden>
+                      <path d="M12 4v16M4 12h16" />
+                    </svg>
+                  </summary>
+                  <p className="-mt-2 pb-6 text-lg leading-relaxed text-soft">{f.a}</p>
+                </details>
+              ))}
             </div>
           </div>
-        </div>
-      </section>
-
-      <section id="fragen" className="scroll-mt-16 mx-auto max-w-3xl px-6 pb-24">
-        <SectionLabel>Fragen</SectionLabel>
-        <h2 className="mt-3 text-3xl font-bold tracking-tight md:text-4xl">Häufige Fragen</h2>
-        <div className="mt-10 divide-y divide-slate-200 border-y border-slate-200">
-          {faqs.map((f) => (
-            <details key={f.q} className="group py-5">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold [&::-webkit-details-marker]:hidden">
-                {f.q}
-                <span className="text-xl text-orange-500 transition group-open:rotate-45" aria-hidden>+</span>
-              </summary>
-              <p className="mt-3 leading-relaxed text-slate-600">{f.a}</p>
-            </details>
-          ))}
-        </div>
-        <p className="mt-8 text-slate-600">
-          Noch etwas offen? Schreib mir direkt: <ContactLink label="" className="font-semibold text-orange-600 underline" />
-        </p>
-      </section>
-
-      <footer className="border-t border-slate-200 bg-slate-50">
-        <div className="mx-auto flex max-w-6xl flex-col gap-4 px-6 py-8 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between">
-          <span>© Bautackt</span>
-          <div className="flex flex-wrap gap-6">
-            <ContactLink className="hover:text-slate-800" />
-            <Link href="/impressum/" className="hover:text-slate-800">Impressum</Link>
-            <Link href="/datenschutz/" className="hover:text-slate-800">Datenschutz</Link>
-          </div>
-        </div>
-      </footer>
-    </main>
-  );
-}
-
-function DemoButton() {
-  return (
-    <Link
-      href="/demo/"
-      className="block rounded-xl bg-orange-500 px-7 py-4 text-center font-semibold text-white shadow-lg shadow-orange-500/30 transition hover:bg-orange-400"
-    >
-      Demo ausprobieren →
-    </Link>
-  );
-}
-
-function SectionLabel({ children }: { children: ReactNode }) {
-  return <p className="text-sm font-semibold uppercase tracking-wider text-orange-600">{children}</p>;
-}
-
-function Icon({ children, className }: { children: ReactNode; className: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden>
-      {children}
-    </svg>
-  );
-}
-
-// Static preview of the demo's timer screen; decorative only.
-function PhoneMockup() {
-  return (
-    <div className="relative mx-auto hidden w-[280px] lg:block" aria-hidden>
-      <div className="absolute -inset-10 rounded-full bg-orange-500/20 blur-3xl" />
-      <div className="relative rotate-2 overflow-hidden rounded-[2.5rem] border-[7px] border-slate-800 bg-white text-slate-900 shadow-2xl">
-        <div className="flex items-center justify-between bg-slate-900 px-5 py-2 text-[11px] text-white">
-          <span className="font-semibold">Bautackt</span>
-          <span className="flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-amber-400" />
-            Offline · alles gespeichert
-          </span>
-        </div>
-        <div className="flex h-[480px] flex-col p-5">
-          <p className="text-xs text-slate-500">Familie Weber</p>
-          <p className="font-bold">Wartung Gasbrennwertkessel</p>
-          <div className="my-auto text-center">
-            <p className="font-mono text-5xl font-bold tabular-nums">01:15</p>
-            <p className="mt-2 flex items-center justify-center gap-1.5 text-xs text-slate-500">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-green-500" />
-              Zeit läuft
-            </p>
-          </div>
-          <div className="space-y-2 text-sm">
-            <div className="rounded-xl border border-slate-200 px-4 py-3 text-center font-semibold">Pause</div>
-            <div className="rounded-xl bg-orange-500 px-4 py-3 text-center font-semibold text-white">Ausstempeln & Bericht</div>
-          </div>
-        </div>
-      </div>
-      <div className="absolute -left-16 top-36 -rotate-3 rounded-xl bg-white px-4 py-3 text-xs text-slate-700 shadow-xl">
-        <p className="font-semibold text-slate-900">Kein Empfang</p>
-        <p>Wird lokal gespeichert</p>
-      </div>
-      <div className="absolute -right-10 bottom-28 rotate-3 rounded-xl bg-white px-4 py-3 text-xs text-slate-700 shadow-xl">
-        <p className="flex items-center gap-1.5 font-semibold text-slate-900">
-          <span className="text-green-600">✓</span> XRechnung geprüft
-        </p>
-        <p>bereit zum Versand</p>
-      </div>
-    </div>
+        </section>
+      </main>
+      <Footer />
+    </>
   );
 }
