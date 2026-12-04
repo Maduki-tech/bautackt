@@ -1,0 +1,21 @@
+77
+open 0ms h=77.0 op=0.00 icon=matrix(1, 0, 0, 1, 0, 0)
+open 36ms h=110.4 op=0.16 icon=matrix(0.938685, 0.34477
+open 86ms h=135.4 op=0.37 icon=matrix(0.816489, 0.57736
+open 136ms h=145.1 op=0.56 icon=matrix(0.753099, 0.65790
+open 186ms h=149.1 op=0.73 icon=matrix(0.724872, 0.68888
+open 236ms h=150.7 op=0.86 icon=matrix(0.712946, 0.70121
+open 287ms h=151.3 op=0.96 icon=matrix(0.708473, 0.70573
+open 336ms h=151.5 op=1.00 icon=matrix(0.707236, 0.70697
+open 386ms h=151.5 op=1.00 icon=matrix(0.707107, 0.70710
+open 436ms h=151.5 op=1.00 icon=matrix(0.707107, 0.70710
+close 0ms h=151.5 op=1.00 icon=matrix(0.707107, 0.70710
+close 40ms h=146.5 op=0.74 icon=matrix(0.743679, 0.66853
+close 90ms h=109.2 op=0.41 icon=matrix(0.942854, 0.33320
+close 140ms h=85.9 op=0.16 icon=matrix(0.995616, 0.09353
+close 191ms h=78.2 op=0.01 icon=matrix(0.999915, 0.01305
+close 241ms h=77.0 op=0.00 icon=none
+close 290ms h=77.0 op=0.00 icon=none
+close 340ms h=77.0 op=0.00 icon=none
+close 390ms h=77.0 op=0.00 icon=none
+close 440ms h=77.0 op=0.00 icon=none
