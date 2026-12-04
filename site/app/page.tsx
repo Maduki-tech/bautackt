@@ -215,14 +215,14 @@ export default function Home() {
             </div>
             <div className="border-t-4 border-ink">
               {faqs.map((f) => (
-                <details key={f.q} className="group border-b border-line">
+                <details key={f.q} className="faq border-b border-line">
                   <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-xl font-bold [&::-webkit-details-marker]:hidden">
                     {f.q}
-                    <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0 text-signal transition-transform duration-200 group-open:rotate-45" fill="none" stroke="currentColor" strokeWidth={2.6} aria-hidden>
+                    <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0 text-signal faq-icon" fill="none" stroke="currentColor" strokeWidth={2.6} aria-hidden>
                       <path d="M12 4v16M4 12h16" />
                     </svg>
                   </summary>
-                  <p className="-mt-2 pb-6 text-lg leading-relaxed text-soft">{f.a}</p>
+                  <p className="faq-answer -mt-2 pb-6 text-lg leading-relaxed text-soft">{f.a}</p>
                 </details>
               ))}
             </div>
