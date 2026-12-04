@@ -17,7 +17,7 @@ colors:
 typography:
   display:
     fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(2.75rem, 6vw, 4.5rem)"
+    fontSize: "clamp(2rem, 11vw, 4.5rem)"
     fontWeight: 800
     lineHeight: 1.02
     letterSpacing: "-0.03em"
@@ -136,7 +136,7 @@ components:
 
 Bautackt dresses like the gear a Meister already trusts: a dark anthracite case, one red signal, and the facts printed on it like a spec plate. The register is Würth, Hilti, Festool. It sells reliability by looking reliable: heavy plain statements, square edges, information set as data rather than decoration. Nothing on the surface is playful, soft, or ornamental.
 
-Pages alternate full-bleed bands between anthracite (ink, ink-2) and workshop light (shop grey, white). Each band carries one heavy headline, one sentence of sub, and one structured block: a spec strip, a numbered sequence, a ruled list, a table. Thick 4px rules mark the start of every sequence; 1px hairlines divide its rows. The only image is the product itself, a live clickable phone running the real flow.
+Pages alternate full-bleed bands between anthracite (ink, ink-2) and workshop light (shop grey, white). Each band carries one heavy headline, one sentence of sub, and one structured block: a spec strip, a numbered sequence, a ruled list, a table. Thick 4px rules mark the start of every sequence; 1px hairlines divide its rows. The only image is the product itself, a phone running the real flow: a still on the landing page, live and clickable on the demo page.
 
 Red is a tool, not a mood. It marks the one primary action on a screen, the key emphasis in a headline, step numbers, and deadline years. Green appears only as proof that something passed (a valid invoice, a confirmed signup).
 
@@ -183,7 +183,7 @@ A near-monochrome anthracite ladder with one hard red and one functional green.
 **Character:** One grotesque in two voices: 800 with tight tracking for statements, 400 with relaxed leading for explanation. The contrast in weight does the work a second family would.
 
 ### Hierarchy
-- **Display** (800, 2.75rem to 4.5rem, 1.02): the hero headline only. Two lines, one red phrase.
+- **Display** (800, 2rem to 4.5rem, 1.02; the floor keeps "Baustellen-App," on one line at 320px): the hero headline only. Two lines, one red phrase.
 - **Headline** (800, 2.25rem to 3rem, 1.05): one per band. Short declarative sentences.
 - **Title** (800, 1.5rem): step titles in a sequence, paired with a red tabular step number.
 - **Title Small** (700, 1.25rem): ruled list items and FAQ questions.
@@ -200,7 +200,7 @@ A near-monochrome anthracite ladder with one hard red and one functional green.
 
 ## Layout
 
-A centered container of 80rem with 1.25rem gutters on phones and 2rem from md up. Bands are full bleed; content sits in the container. Band padding is 5rem vertical on phones and 7rem from md up (the hero is tighter: 3.5rem to 5rem, so the demo phone sits in the first viewport).
+A centered container of 80rem with 1.25rem gutters on phones and 2rem from md up. Bands are full bleed; content sits in the container. Band padding is 5rem vertical on phones and 7rem from md up (the hero is tighter: 2rem to 5rem, so the demo phone sits in the first viewport).
 
 Bands with a headline and a structured block use an asymmetric two-column grid on large screens, 0.8fr text to 1.2fr block, with a 3.5rem gap. Sequences of four use a 1 / 2 / 4 column grid. The spec strip is a 1 / 2 / 4 column definition list divided by 1px hairlines. Everything stacks to one column on phones, with the demo phone below the hero copy.
 
@@ -242,7 +242,7 @@ Heavy and blunt, like a switch on a machine.
 - **Error:** 2px signal border panel on white with signal-dark text.
 
 ### Navigation
-- **Header:** sticky, 4rem tall, ink ground with a steel bottom hairline. Wordmark left; anchor links in muted text (0.95rem, 500) that turn white on hover, hidden below md; the primary button at the right end, dropped on the demo page.
+- **Header:** sticky, 4rem tall, ink ground with a steel bottom hairline. Wordmark left; anchor links in muted text (0.95rem, 500) that turn white on hover, hidden below md; the primary button at the right end, dropped on the demo page and hidden on the landing page while the hero CTA is in view, so the first viewport has one red button.
 - **Footer:** ink ground, white wordmark, muted links.
 
 ### Spec Strip
@@ -258,7 +258,7 @@ On dark: steel hairlines above, between, and below; a red check icon leads each 
 Native details elements under a 4px ink rule, hairline between rows, 1.25rem bold question, red plus icon that rotates 45 degrees open (200ms).
 
 ### Demo Phone
-The signature component and the only image. A live, clickable phone on an ink-3 plinth: 7px black bezel, 2.25rem radius, device shadow, an ink status bar with the wordmark and a sync state dot. Inside, the app uses the same system at small scale: square buttons, 2px outlines, a 4.5rem tabular timer, a green validation banner.
+The signature component and the only image. A phone on an ink-3 plinth, live and clickable on the demo page, a non-interactive still in the landing hero (with a large offline-saved callout as proof): 7px black bezel, 2.25rem radius, device shadow, an ink status bar with the wordmark and a sync state dot. Inside, the app uses the same system at small scale: square buttons, 2px outlines, a 4.5rem tabular timer, a green validation banner.
 
 ## Do's and Don'ts
 
