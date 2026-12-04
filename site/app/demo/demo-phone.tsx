@@ -65,12 +65,12 @@ export function DemoPhone({ preview = false }: { preview?: boolean }) {
         {screen === "jobs" && (
           <>
             <h2 className="text-2xl font-extrabold tracking-[-0.01em]">Heute</h2>
-            <button onClick={() => setScreen("timer")} className="mt-4 border-2 border-signal p-4 text-left transition-colors hover:bg-signal/5">
+            <button onClick={() => setScreen("timer")} className="mt-4 rounded-md border-2 border-signal p-4 text-left transition-colors hover:bg-signal/5">
               <p className="text-xs font-bold uppercase tracking-[0.06em] text-signal">08:00 · Nächster Auftrag · antippen</p>
               <p className="mt-1 text-lg font-bold leading-tight">{JOB.task}</p>
               <p className="text-sm text-soft">{JOB.customer}, {JOB.address}</p>
             </button>
-            <div className="mt-3 border border-line p-4 text-soft">
+            <div className="mt-3 rounded-md border border-line p-4 text-soft">
               <p className="text-xs font-bold uppercase tracking-[0.06em]">13:30</p>
               <p className="mt-1 text-lg font-bold leading-tight">Thermostatventile tauschen</p>
               <p className="text-sm">Hr. Schäfer, Am Markt 3</p>
@@ -94,12 +94,12 @@ export function DemoPhone({ preview = false }: { preview?: boolean }) {
                   setRunning(true);
                   setPending((p) => p + 1);
                 }}
-                className="bg-ok py-5 text-lg font-bold text-white hover:brightness-110"
+                className="rounded-md bg-ok py-5 text-lg font-bold text-white hover:brightness-110"
               >
                 {minutes ? "Weiter" : "Einstempeln"}
               </button>
             ) : (
-              <button onClick={() => setRunning(false)} className="bg-amber-400 py-5 text-lg font-bold text-ink hover:brightness-105">
+              <button onClick={() => setRunning(false)} className="rounded-md bg-amber-400 py-5 text-lg font-bold text-ink hover:brightness-105">
                 Pause
               </button>
             )}
@@ -109,7 +109,7 @@ export function DemoPhone({ preview = false }: { preview?: boolean }) {
                 setRunning(false);
                 save("report");
               }}
-              className="mt-3 border-2 border-ink py-4 font-bold hover:bg-ink hover:text-white disabled:pointer-events-none disabled:opacity-30"
+              className="mt-3 rounded-md border-2 border-ink py-4 font-bold hover:bg-ink hover:text-white disabled:pointer-events-none disabled:opacity-30"
             >
               Ausstempeln & Bericht
             </button>
@@ -121,12 +121,12 @@ export function DemoPhone({ preview = false }: { preview?: boolean }) {
             <h2 className="text-xl font-extrabold">Baustellenbericht</h2>
             <div className="mt-3 flex gap-2">
               {Array.from({ length: photos }, (_, i) => (
-                <div key={i} className="flex h-16 w-16 items-center justify-center bg-shop text-xs font-semibold text-soft">
+                <div key={i} className="flex h-16 w-16 items-center justify-center rounded-md bg-shop text-xs font-semibold text-soft">
                   Foto {i + 1}
                 </div>
               ))}
               {photos < 3 && (
-                <button onClick={() => setPhotos((p) => p + 1)} aria-label="Foto hinzufügen" className="h-16 w-16 border-2 border-dashed border-line text-2xl text-soft hover:border-ink hover:text-ink">
+                <button onClick={() => setPhotos((p) => p + 1)} aria-label="Foto hinzufügen" className="h-16 w-16 rounded-md border-2 border-dashed border-line text-2xl text-soft hover:border-ink hover:text-ink">
                   <svg viewBox="0 0 24 24" className="mx-auto h-6 w-6" fill="none" stroke="currentColor" strokeWidth={2.2} aria-hidden><path d="M12 4v16M4 12h16" /></svg>
                 </button>
               )}
@@ -135,7 +135,7 @@ export function DemoPhone({ preview = false }: { preview?: boolean }) {
               value={note}
               onChange={(e) => setNote(e.target.value)}
               rows={3}
-              className="mt-3 border border-line bg-white p-2 text-sm focus:border-ink focus:outline-none"
+              className="mt-3 rounded-md border border-line bg-white p-2 text-sm focus:border-ink focus:outline-none"
               aria-label="Notiz"
             />
             <p className="mt-3 text-sm font-bold">Material</p>
@@ -152,7 +152,7 @@ export function DemoPhone({ preview = false }: { preview?: boolean }) {
             <button
               disabled={!signed}
               onClick={() => save("invoice")}
-              className="mt-4 shrink-0 bg-ink py-4 font-bold text-white hover:bg-black disabled:opacity-30"
+              className="mt-4 shrink-0 rounded-md bg-ink py-4 font-bold text-white hover:bg-black disabled:opacity-30"
             >
               Bericht abschließen
             </button>
@@ -163,7 +163,7 @@ export function DemoPhone({ preview = false }: { preview?: boolean }) {
           <>
             <h2 className="text-xl font-extrabold">E-Rechnung</h2>
             <p className="text-sm text-soft">an {JOB.customer}</p>
-            <div className="mt-4 space-y-1 bg-shop p-4 text-sm tabular-nums">
+            <div className="mt-4 space-y-1 rounded-md bg-shop p-4 text-sm tabular-nums">
               <Row label={`Arbeitszeit ${(quarters / 4).toLocaleString("de-DE")} h × ${euro(RATE_CENTS)}`} value={euro(laborCents)} />
               {materials.map((m) => (
                 <Row key={m.name} label={`${m.qty}× ${m.name}`} value={euro(m.qty * m.priceCents)} />
@@ -173,7 +173,7 @@ export function DemoPhone({ preview = false }: { preview?: boolean }) {
               <Row label="MwSt. 19 %" value={euro(vatCents)} />
               <Row label="Gesamt" value={euro(netCents + vatCents)} bold />
             </div>
-            <div className="mt-4 flex items-center gap-2 bg-ok p-3 text-sm font-semibold text-white">
+            <div className="mt-4 flex items-center gap-2 rounded-md bg-ok p-3 text-sm font-semibold text-white">
               <Check className="h-5 w-5 shrink-0" /> ZUGFeRD 2.3 (EN 16931) geprüft, gültig
             </div>
             <p className="mt-2 text-xs text-soft">Bericht-PDF mit Fotos und Unterschrift hängt an.</p>
@@ -240,7 +240,7 @@ function SignaturePad({ onSign }: { onSign: () => void }) {
       width={304}
       height={90}
       aria-label="Unterschriftenfeld"
-      className="mt-1 w-full shrink-0 touch-none border border-line bg-white"
+      className="mt-1 w-full shrink-0 touch-none rounded-md border border-line bg-white"
       onPointerDown={(e) => {
         const ctx = ref.current?.getContext("2d");
         if (!ctx) return;

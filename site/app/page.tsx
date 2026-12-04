@@ -100,7 +100,7 @@ export default function Home() {
               </div>
               <p className="mt-4 text-sm text-mute">2 Minuten im Browser, ohne Anmeldung. Danach kannst du dich auf die Warteliste setzen.</p>
             </div>
-            <div className="flex justify-center bg-ink-3 px-4 py-8 sm:px-10 lg:py-10">
+            <div className="flex justify-center px-4 py-8 sm:px-10 lg:py-10">
               <DemoPhone preview />
             </div>
           </div>
@@ -135,7 +135,7 @@ export default function Home() {
                     {s.title}
                   </h3>
                   <p className="mt-3 leading-relaxed text-soft">{s.text}</p>
-                  <p className="mt-5 bg-shop px-3 py-2.5 text-sm text-soft">
+                  <p className="mt-5 rounded-md bg-shop px-3 py-2.5 text-sm text-soft">
                     <span className="font-semibold text-ink">Beispiel:</span> {s.detail}
                   </p>
                 </li>
@@ -196,7 +196,7 @@ export default function Home() {
                 Einstempeln, Bericht mit Unterschrift, geprüfte E-Rechnung. Wenn es so bei dir laufen soll, trägst du dich am Ende kostenlos auf die Warteliste ein.
               </p>
             </div>
-            <Link href="/demo/" className="inline-flex shrink-0 items-center justify-center gap-3 bg-ink px-8 py-[1.125rem] text-lg font-bold text-white transition-colors hover:bg-black">
+            <Link href="/demo/" className="inline-flex shrink-0 items-center justify-center gap-3 rounded-md bg-ink px-8 py-[1.125rem] text-lg font-bold text-white transition-colors hover:bg-black">
               Demo starten
               <Arrow />
             </Link>
