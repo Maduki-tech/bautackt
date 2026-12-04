@@ -80,7 +80,7 @@ const faqs = [
 export default function Home() {
   return (
     <>
-      <Header />
+      <Header ctaAfter="start" />
       <main className="flex-1">
         {/* Hero: claim left, a still of the app right. The playable demo lives on /demo/. */}
         <section className="bg-ink text-white">

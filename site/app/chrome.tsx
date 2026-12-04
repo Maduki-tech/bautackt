@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ContactLink } from "./contact-link";
+import { RevealAfter } from "./reveal-after";
 
 export function Arrow({ className = "h-5 w-5" }: { className?: string }) {
   return (
@@ -31,7 +32,9 @@ export function ButtonLink({ href, children, big }: { href: string; children: Re
   );
 }
 
-export function Header({ cta = true }: { cta?: boolean }) {
+/** `ctaAfter`: id of an element (the hero CTA); the header CTA stays hidden while that element is in view. */
+export function Header({ cta = true, ctaAfter }: { cta?: boolean; ctaAfter?: string }) {
+  const ctaButton = <ButtonLink href="/demo/">Demo starten</ButtonLink>;
   return (
     <header className="sticky top-0 z-30 border-b border-steel bg-ink text-white">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-5 md:px-8">
@@ -42,7 +45,7 @@ export function Header({ cta = true }: { cta?: boolean }) {
           <Link href="/#ablauf" className="hidden hover:text-white md:inline">Ablauf</Link>
           <Link href="/#e-rechnung" className="hidden hover:text-white md:inline">E-Rechnung</Link>
           <Link href="/#fragen" className="hidden hover:text-white md:inline">Fragen</Link>
-          {cta && <ButtonLink href="/demo/">Demo starten</ButtonLink>}
+          {cta && (ctaAfter ? <RevealAfter targetId={ctaAfter}>{ctaButton}</RevealAfter> : ctaButton)}
         </nav>
       </div>
     </header>
