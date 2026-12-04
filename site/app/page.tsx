@@ -80,7 +80,7 @@ const faqs = [
 export default function Home() {
   return (
     <>
-      <Header ctaAfter="start" />
+      <Header ctaAfter="hero-cta" />
       <main className="flex-1">
         {/* Hero: claim left, a still of the app right. The playable demo lives on /demo/. */}
         <section className="bg-ink text-white">
@@ -92,7 +92,7 @@ export default function Home() {
               <p className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-mute md:text-xl">
                 Stempeln, Baustellenbericht, E-Rechnung und DATEV-Export für SHK-Betriebe. Funktioniert auch im Heizungskeller ohne Netz.
               </p>
-              <div className="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-7">
+              <div id="hero-cta" className="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-7">
                 <ButtonLink href="/demo/" big>Demo starten</ButtonLink>
                 <Link href="#ablauf" className="inline-flex items-center gap-2 font-semibold text-white underline-offset-4 hover:underline">
                   So läuft ein Auftrag
