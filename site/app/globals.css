@@ -16,6 +16,10 @@
   --color-signal: #d8141e;
   --color-signal-dark: #b00f18;
   --color-ok: #1c7a45;
+
+  /* Medium radius for controls and panels; small for chips and callouts. Bands and rules stay square. */
+  --radius-ui: 0.75rem;
+  --radius-ui-sm: 0.5rem;
 }
 
 @layer base {

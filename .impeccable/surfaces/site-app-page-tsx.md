@@ -16,7 +16,7 @@ History: round 1 (Plantafel: marker font, magnets, grid board) was rejected by t
 
 THESIS: Bautackt presents itself like a professional tool brand (Würth, Hilti, Festool register): dark, robust, one signal colour, big plain statements, product facts set like a spec sheet. Refuses the playful costume of round 1 and the soft pastel SaaS template.
 
-OWN-WORLD: Anthracite ground (#16191c / #1f2327 / #2a2f34) alternating with light workshop grey (#eef0f2) and white. One signal red (#d8141e) only for the primary action and key emphasis. Archivo, heavy (800) for display, regular for body. Square corners, 1px steel-grey hairlines, thick 4px red or ink rules marking sequence. No gradients, no glass, no rounded cards.
+OWN-WORLD: Anthracite ground (#16191c / #1f2327 / #2a2f34) alternating with light workshop grey (#eef0f2) and white. One signal red (#d8141e) only for the primary action and key emphasis. Archivo, heavy (800) for display, regular for body. Medium-rounded controls and panels (0.75rem, user request after round 2), square bands, 1px steel-grey hairlines, thick 4px red or ink rules marking sequence. No gradients, no glass, no pills, no boxed list cards.
 
 STORY: The visitor reads in one line what it is and why it is safer than what they have, sees the real app running on the right, tries it, understands the 2027/2028 deadline, and joins the waitlist at the end of the demo.
 

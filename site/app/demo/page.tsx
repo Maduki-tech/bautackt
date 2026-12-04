@@ -19,7 +19,7 @@ export default function DemoPage() {
               Du bist heute bei Familie Weber, Wartung am Gasbrennwertkessel. Im Keller hat das Handy kein Netz.
             </p>
           </div>
-          <div className="flex justify-center bg-ink-3 px-4 py-8 sm:px-10 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+          <div className="flex justify-center lg:col-start-2 lg:row-span-2 lg:row-start-1">
             <DemoPhone />
           </div>
           <div>

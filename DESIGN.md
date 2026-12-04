@@ -68,6 +68,8 @@ typography:
     letterSpacing: "0.04em"
 rounded:
   none: "0px"
+  sm: "0.5rem"
+  md: "0.75rem"
   device: "2.25rem"
 spacing:
   gutter: "1.25rem"
@@ -82,13 +84,13 @@ components:
     backgroundColor: "{colors.signal}"
     textColor: "{colors.white}"
     typography: "{typography.body}"
-    rounded: "{rounded.none}"
+    rounded: "{rounded.md}"
     padding: "0.625rem 1.25rem"
   button-primary-big:
     backgroundColor: "{colors.signal}"
     textColor: "{colors.white}"
     typography: "{typography.body-lg}"
-    rounded: "{rounded.none}"
+    rounded: "{rounded.md}"
     padding: "1.125rem 2rem"
   button-primary-hover:
     backgroundColor: "{colors.signal-dark}"
@@ -96,18 +98,18 @@ components:
   button-on-signal:
     backgroundColor: "{colors.ink}"
     textColor: "{colors.white}"
-    rounded: "{rounded.none}"
+    rounded: "{rounded.md}"
     padding: "1.125rem 2rem"
   button-outline:
     backgroundColor: "{colors.white}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.none}"
+    rounded: "{rounded.md}"
     padding: "1rem"
   input-field:
     backgroundColor: "{colors.white}"
     textColor: "{colors.ink}"
     typography: "{typography.body}"
-    rounded: "{rounded.none}"
+    rounded: "{rounded.md}"
     padding: "0.625rem"
   header:
     backgroundColor: "{colors.ink}"
@@ -120,7 +122,7 @@ components:
   example-chip:
     backgroundColor: "{colors.shop}"
     textColor: "{colors.soft}"
-    rounded: "{rounded.none}"
+    rounded: "{rounded.sm}"
     padding: "0.625rem 0.75rem"
   status-valid:
     backgroundColor: "{colors.ok}"
@@ -134,7 +136,7 @@ components:
 
 **Creative North Star: "The Tool Case"**
 
-Bautackt dresses like the gear a Meister already trusts: a dark anthracite case, one red signal, and the facts printed on it like a spec plate. The register is Würth, Hilti, Festool. It sells reliability by looking reliable: heavy plain statements, square edges, information set as data rather than decoration. Nothing on the surface is playful, soft, or ornamental.
+Bautackt dresses like the gear a Meister already trusts: a dark anthracite case, one red signal, and the facts printed on it like a spec plate. The register is Würth, Hilti, Festool. It sells reliability by looking reliable: heavy plain statements, solid rounded controls on square bands, information set as data rather than decoration. Nothing on the surface is playful, soft, or ornamental.
 
 Pages alternate full-bleed bands between anthracite (ink, ink-2) and workshop light (shop grey, white). Each band carries one heavy headline, one sentence of sub, and one structured block: a spec strip, a numbered sequence, a ruled list, a table. Thick 4px rules mark the start of every sequence; 1px hairlines divide its rows. The only image is the product itself, a phone running the real flow: a still on the landing page, live and clickable on the demo page.
 
@@ -144,7 +146,7 @@ Red is a tool, not a mood. It marks the one primary action on a screen, the key 
 - Anthracite and workshop grey bands, full bleed, no gradients.
 - One signal red for action and emphasis; green only for passed checks.
 - Archivo at 800 for every headline, tight negative tracking.
-- Square corners everywhere except the device frame.
+- Medium-rounded controls and panels (0.75rem); bands, rules, and hairlines stay straight.
 - 4px rules open sequences; 1px hairlines separate rows.
 - Facts set as definition lists and tables, never as cards.
 
@@ -162,7 +164,7 @@ A near-monochrome anthracite ladder with one hard red and one functional green.
 ### Neutral
 - **Anthracite** (ink): page text on light grounds, header, footer, hero band, the 4px sequence rules, the secondary button on red.
 - **Case Grey** (ink-2): the reliability band, one step lighter than the hero so adjacent dark bands read as separate.
-- **Panel Grey** (ink-3): the plinth behind the demo phone inside a dark band.
+- **Panel Grey** (ink-3): a stepped dark panel inside a dark band; the demo phone stands directly on ink.
 - **Steel** (steel): 1px hairlines and dividers on dark grounds; header bottom border.
 - **Slate Text** (soft): secondary text on light grounds, spec labels, example chips.
 - **Muted Text** (mute): secondary text and nav links on dark grounds.
@@ -208,7 +210,7 @@ Anchored sections carry a 4rem scroll margin so the sticky header does not cover
 
 ## Elevation & Depth
 
-The system is flat. Depth comes from tonal stepping between ink, ink-2, and ink-3, and from the alternation of dark and light bands. The only shadow belongs to the demo phone, where it describes a physical object on a plinth.
+The system is flat. Depth comes from tonal stepping between ink, ink-2, and ink-3, and from the alternation of dark and light bands. The only shadow belongs to the demo phone, where it lifts a physical object off the dark ground.
 
 ### Shadow Vocabulary
 - **Device** (`box-shadow: 0 2px 4px rgb(0 0 0 / 0.3), 0 32px 60px -28px rgb(0 0 0 / 0.7)`): the demo phone frame only.
@@ -218,9 +220,9 @@ The system is flat. Depth comes from tonal stepping between ink, ink-2, and ink-
 
 ## Shapes
 
-Square corners on every button, input, panel, chip, and band. Borders are 1px hairlines for rows and fields, 2px for outlined buttons and highlighted cards, and 4px solid ink (or signal on dark) as the opening rule of a sequence, table, or FAQ. Icons are drawn line icons with square caps and 2.2 to 2.6 stroke width. Circles appear only as status dots.
+Buttons, inputs, panels, in-app cards, and status banners use a 0.75rem radius (`rounded-ui`); chips, callouts, and photo tiles use 0.5rem (`rounded-ui-sm`). Full-bleed bands, the header, the spec strip, and every rule or hairline stay square, because they are lines and grounds, not objects. No pill shapes. Borders are 1px hairlines for rows and fields, 2px for outlined buttons and highlighted cards, and 4px solid ink (or signal on dark) as the opening rule of a sequence, table, or FAQ. Icons are drawn line icons with square caps and 2.2 to 2.6 stroke width. Circles appear only as status dots.
 
-The demo phone is the single rounded object (2.25rem radius, 7px black bezel), because it depicts hardware.
+The demo phone keeps the largest radius (2.25rem, 7px black bezel), because it depicts hardware.
 
 ### Named Rules
 **The Ruled Sequence Rule.** A sequence starts with a 4px rule and divides its rows with 1px hairlines. No boxes around items.
@@ -228,8 +230,8 @@ The demo phone is the single rounded object (2.25rem radius, 7px black bezel), b
 ## Components
 
 ### Buttons
-Heavy and blunt, like a switch on a machine.
-- **Shape:** square (0px).
+Heavy and solid, like a switch on a machine.
+- **Shape:** 0.75rem radius, never a pill.
 - **Primary:** signal red fill, white text, weight 700, trailing arrow. Default padding 0.625rem by 1.25rem at 0.95rem; big size 1.125rem by 2rem at 1.125rem.
 - **Hover / Focus:** fill shifts to signal-dark (color transition only). Focus is the global 3px signal outline with 3px offset.
 - **On red ground:** the primary becomes an ink fill so it stays visible on the signal band.
@@ -237,9 +239,9 @@ Heavy and blunt, like a switch on a machine.
 - **Text link:** weight 600, underline on hover with 4px offset; emphasized inline links use a 2px red underline.
 
 ### Inputs / Fields
-- **Style:** 1px hairline border, white fill, square, 0.625rem padding, 1rem text. Labels sit above in 0.875rem bold; "(optional)" in regular slate.
+- **Style:** 1px hairline border, white fill, 0.75rem radius, 0.625rem padding, 1rem text. Labels sit above in 0.875rem bold; "(optional)" in regular slate.
 - **Hover / Focus:** border darkens to slate on hover and to ink on focus. Caret and native controls use signal red.
-- **Error:** 2px signal border panel on white with signal-dark text.
+- **Error:** 2px signal border panel (0.5rem radius) on white with signal-dark text.
 
 ### Navigation
 - **Header:** sticky, 4rem tall, ink ground with a steel bottom hairline. Wordmark left; anchor links in muted text (0.95rem, 500) that turn white on hover, hidden below md; the primary button at the right end, dropped on the demo page and hidden on the landing page while the hero CTA is in view, so the first viewport has one red button.
@@ -258,7 +260,7 @@ On dark: steel hairlines above, between, and below; a red check icon leads each 
 Native details elements under a 4px ink rule, hairline between rows, 1.25rem bold question, red plus icon that rotates 45 degrees open (200ms).
 
 ### Demo Phone
-The signature component and the only image. A phone on an ink-3 plinth, live and clickable on the demo page, a non-interactive still in the landing hero (with a large offline-saved callout as proof): 7px black bezel, 2.25rem radius, device shadow, an ink status bar with the wordmark and a sync state dot. Inside, the app uses the same system at small scale: square buttons, 2px outlines, a 4.5rem tabular timer, a green validation banner.
+The signature component and the only image. A phone standing directly on the ink ground, live and clickable on the demo page, a non-interactive still in the landing hero (with a large offline-saved callout as proof): 7px black bezel, 2.25rem radius, device shadow, an ink status bar with the wordmark and a sync state dot. Inside, the app uses the same system at small scale: rounded buttons and cards, 2px outlines, a 4.5rem tabular timer, a green validation banner.
 
 ## Do's and Don'ts
 
@@ -270,7 +272,7 @@ The signature component and the only image. A phone on an ink-3 plinth, live and
 - **Do** show the product itself as proof, with real SHK data (Wartung Gasbrennwertkessel, Thermostatventile).
 
 ### Don't:
-- **Don't** round corners on anything except the device frame.
+- **Don't** round bands, rules, or hairlines, and don't use pill shapes or mix radii beyond sm, md, and device.
 - **Don't** add drop shadows to panels, buttons, or cards; the device shadow is the only one.
 - **Don't** use gradients, glass, blur, or pastel tints.
 - **Don't** put list items in boxed cards; use rules and hairlines.
