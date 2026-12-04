@@ -87,8 +87,8 @@ export function DemoPhone({ preview = false }: { preview?: boolean }) {
             {preview ? (
               <>
                 <p className="text-xl font-extrabold leading-tight">{JOB.task}</p>
-                <p className="mt-4 flex items-center gap-2 rounded-md bg-amber-400/25 px-3 py-2.5 text-base font-bold">
-                  <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-amber-400" />
+                <p className="mt-4 flex items-center gap-2 bg-ink px-3 py-2.5 text-base font-bold text-white">
+                  <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-mute" />
                   Kein Netz · Einstempeln lokal gesichert
                 </p>
               </>
