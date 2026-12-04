@@ -18,9 +18,9 @@ export function Check({ className = "h-5 w-5" }: { className?: string }) {
   );
 }
 
-/** The one primary action style: signal red, slightly rounded, heavy. */
+/** The one primary action style: signal red, square, heavy. */
 export const buttonClass =
-  "inline-flex items-center justify-center gap-3 rounded-md bg-signal font-bold text-white transition-colors hover:bg-signal-dark active:bg-signal-dark disabled:cursor-not-allowed disabled:opacity-50";
+  "inline-flex items-center justify-center gap-3 bg-signal font-bold text-white transition-colors hover:bg-signal-dark active:bg-signal-dark disabled:cursor-not-allowed disabled:opacity-50";
 
 export function ButtonLink({ href, children, big }: { href: string; children: ReactNode; big?: boolean }) {
   return (

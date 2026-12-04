@@ -11,14 +11,14 @@ export function WaitlistForm() {
 
   if (state.status === "ok") {
     return (
-      <div role="status" className="rounded-md bg-ok p-4 text-left text-sm text-white">
+      <div role="status" className="bg-ok p-4 text-left text-sm text-white">
         <p className="text-base font-bold">Fast geschafft.</p>
         <p className="mt-1">Wir haben dir eine E-Mail geschickt. Klick auf den Link darin, dann stehst du auf der Warteliste.</p>
       </div>
     );
   }
 
-  const field = "mt-1 w-full rounded-md border border-line bg-white p-2.5 text-base font-normal hover:border-soft focus:border-ink focus:outline-none";
+  const field = "mt-1 w-full border border-line bg-white p-2.5 text-base font-normal hover:border-soft focus:border-ink focus:outline-none";
   const label = "block text-sm font-bold";
   return (
     <form action={action} className="space-y-3 text-left">
@@ -44,7 +44,7 @@ export function WaitlistForm() {
       </div>
       {/* Honeypot: hidden from people, bots fill it. */}
       <input name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
-      {state.status === "error" && <p role="alert" className="rounded-md border-2 border-signal bg-white p-2 text-sm font-medium text-signal-dark">{state.message}</p>}
+      {state.status === "error" && <p role="alert" className="border-2 border-signal bg-white p-2 text-sm font-medium text-signal-dark">{state.message}</p>}
       <button disabled={pending} className={`${buttonClass} w-full py-3.5`}>
         {pending ? "Wird gesendet …" : "Auf die Warteliste"}
       </button>
