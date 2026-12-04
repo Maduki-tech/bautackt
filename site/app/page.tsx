@@ -82,7 +82,7 @@ export default function Home() {
     <>
       <Header />
       <main className="flex-1">
-        {/* Hero: claim left, the working demo right. */}
+        {/* Hero: claim left, a still of the app right. The playable demo lives on /demo/. */}
         <section className="bg-ink text-white">
           <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-14 md:px-8 md:py-20 lg:grid-cols-[1fr_auto] lg:gap-20">
             <div>
@@ -92,7 +92,7 @@ export default function Home() {
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-mute md:text-xl">
                 Stempeln, Baustellenbericht, E-Rechnung und DATEV-Export für SHK-Betriebe. Funktioniert auch im Heizungskeller ohne Netz.
               </p>
-              <div id="start" className="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-7">
+              <div className="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-7">
                 <ButtonLink href="/demo/" big>Demo starten</ButtonLink>
                 <Link href="#ablauf" className="inline-flex items-center gap-2 font-semibold text-white underline-offset-4 hover:underline">
                   So läuft ein Auftrag
