@@ -23,7 +23,7 @@ function billableQuarters(minutes: number) {
   return Math.max(1, Math.ceil(minutes / 15));
 }
 
-// `preview`: the landing hero opens mid-job, timer running, so the app is shown working instead of idle.
+// `preview`: a still picture for the landing hero, mid-job and offline. Not interactive; /demo/ is the only playable demo.
 export function DemoPhone({ preview = false }: { preview?: boolean }) {
   const [screen, setScreen] = useState<Screen>(preview ? "timer" : "jobs");
   const [minutes, setMinutes] = useState(preview ? 74 : 0);
@@ -35,10 +35,10 @@ export function DemoPhone({ preview = false }: { preview?: boolean }) {
   const [pending, setPending] = useState(preview ? 1 : 0); // records waiting for sync
 
   useEffect(() => {
-    if (!running) return;
+    if (!running || preview) return;
     const id = setInterval(() => setMinutes((m) => m + 1), 1000);
     return () => clearInterval(id);
-  }, [running]);
+  }, [running, preview]);
 
   const quarters = billableQuarters(minutes);
   const laborCents = (quarters * RATE_CENTS) / 4;
@@ -52,7 +52,10 @@ export function DemoPhone({ preview = false }: { preview?: boolean }) {
   };
 
   return (
-    <div className="w-full max-w-[360px] overflow-hidden rounded-[2.25rem] border-[7px] border-black bg-white text-ink shadow-[0_2px_4px_rgb(0_0_0/0.3),0_32px_60px_-28px_rgb(0_0_0/0.7)]">
+    <div
+      {...(preview && { inert: true, role: "img", "aria-label": "Vorschau der App: laufender Auftrag, offline lokal gesichert" })}
+      className="w-full max-w-[360px] overflow-hidden rounded-[2.25rem] border-[7px] border-black bg-white text-ink shadow-[0_2px_4px_rgb(0_0_0/0.3),0_32px_60px_-28px_rgb(0_0_0/0.7)]"
+    >
       <div className="flex items-center justify-between bg-ink px-5 py-2 text-xs font-semibold text-white">
         <span className="font-extrabold uppercase tracking-[0.04em]">Bautackt</span>
         <span className="flex items-center gap-1.5 whitespace-nowrap" aria-live="polite">
@@ -81,7 +84,17 @@ export function DemoPhone({ preview = false }: { preview?: boolean }) {
         {screen === "timer" && (
           <>
             <p className="text-sm text-soft">{JOB.customer}</p>
-            <h2 className="text-xl font-extrabold leading-tight">{JOB.task}</h2>
+            {preview ? (
+              <>
+                <p className="text-xl font-extrabold leading-tight">{JOB.task}</p>
+                <p className="mt-4 flex items-center gap-2 rounded-md bg-amber-400/25 px-3 py-2.5 text-base font-bold">
+                  <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-amber-400" />
+                  Kein Netz · Einstempeln lokal gesichert
+                </p>
+              </>
+            ) : (
+              <h2 className="text-xl font-extrabold leading-tight">{JOB.task}</h2>
+            )}
             <div className="my-auto text-center">
               <p className="text-7xl font-extrabold tracking-[-0.03em] tabular-nums">
                 {String(Math.floor(minutes / 60)).padStart(2, "0")}:{String(minutes % 60).padStart(2, "0")}
