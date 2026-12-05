@@ -5,12 +5,20 @@ import { Marked } from "marked";
 import {
   BLOG_CATEGORIES,
   type BlogCategory,
+  type BlogHeading,
   type BlogPost,
   type BlogPostSummary,
   type BlogSource,
 } from "./blog-types";
 
-export { BLOG_CATEGORIES, type BlogCategory, type BlogPost, type BlogPostSummary, type BlogSource };
+export {
+  BLOG_CATEGORIES,
+  type BlogCategory,
+  type BlogHeading,
+  type BlogPost,
+  type BlogPostSummary,
+  type BlogSource,
+};
 
 export interface BlogOptions {
   contentDir?: string;
@@ -77,10 +85,47 @@ function estimateReadingMinutes(markdown: string): number {
   return Math.max(1, Math.ceil(words / 200));
 }
 
-const markdownRenderer = new Marked({ gfm: true, breaks: false });
+function slugifyHeading(text: string): string {
+  return text
+    .toLowerCase()
+    .replace(/ä/g, "ae")
+    .replace(/ö/g, "oe")
+    .replace(/ü/g, "ue")
+    .replace(/ß/g, "ss")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+export function renderPostWithHeadings(markdown: string): { html: string; headings: BlogHeading[] } {
+  const headings: BlogHeading[] = [];
+  const usedIds = new Map<string, number>();
+
+  const instance = new Marked({
+    gfm: true,
+    breaks: false,
+    renderer: {
+      heading({ tokens, depth }) {
+        const innerHtml = this.parser.parseInline(tokens);
+        if (depth !== 2) {
+          return `<h${depth}>${innerHtml}</h${depth}>\n`;
+        }
+        const plainText = innerHtml.replace(/<[^>]+>/g, "").trim();
+        const base = slugifyHeading(plainText) || "abschnitt";
+        const seen = usedIds.get(base) ?? 0;
+        usedIds.set(base, seen + 1);
+        const id = seen === 0 ? base : `${base}-${seen + 1}`;
+        headings.push({ id, text: plainText });
+        return `<h2 id="${id}">${innerHtml}</h2>\n`;
+      },
+    },
+  });
+
+  const html = instance.parse(markdown, { async: false });
+  return { html, headings };
+}
 
 export function renderPostHtml(markdown: string): string {
-  return markdownRenderer.parse(markdown, { async: false });
+  return renderPostWithHeadings(markdown).html;
 }
 
 function readPostFile(filePath: string, slug: string): { summary: BlogPostSummary; markdown: string } {
@@ -127,10 +172,13 @@ export function getPostBySlug(slug: string, options: BlogOptions = {}): BlogPost
   const { summary, markdown } = readPostFile(filePath, slug);
   if (!includeDrafts && summary.draft) return null;
 
+  const { html, headings } = renderPostWithHeadings(markdown);
+
   return {
     ...summary,
     markdown,
-    html: renderPostHtml(markdown),
+    html,
+    headings,
   };
 }
 

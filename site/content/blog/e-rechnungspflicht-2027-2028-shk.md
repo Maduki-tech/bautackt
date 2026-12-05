@@ -42,6 +42,6 @@ Eine fehlerhafte XML-Datei kann dazu führen, dass eine Rechnung steuerlich nich
 
 ## Was Betriebe jetzt tun können
 
-1. Prüfen Sie mit Ihrem Steuerberater, welche Umsatzgrenze für Ihren Betrieb gilt und wann die Ausstellungspflicht für Sie greift.
-2. Klären Sie, wie Sie eingehende E-Rechnungen von Großhändlern heute unveränderbar archivieren, denn die GoBD verlangen die Aufbewahrung der originalen XML-Datei.
-3. Testen Sie vorab, wie Ihre Rechnungssoftware ZUGFeRD oder XRechnung erzeugt und an DATEV übergibt.
+1. Prüf mit deinem Steuerberater, welche Umsatzgrenze für deinen Betrieb gilt und wann die Ausstellungspflicht für dich greift.
+2. Klär, wie du eingehende E-Rechnungen von Großhändlern heute unveränderbar archivierst, denn die GoBD verlangen die Aufbewahrung der originalen XML-Datei.
+3. Teste vorab, wie deine Rechnungssoftware ZUGFeRD oder XRechnung erzeugt und an DATEV übergibt.

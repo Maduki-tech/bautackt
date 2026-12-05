@@ -172,7 +172,8 @@ Geheim.`,
 
     const post = getPostBySlug("fristen", { contentDir: dir, includeDrafts: false });
     assert.notEqual(post, null);
-    assert.match(post?.html ?? "", /<h2>Übersicht<\/h2>/);
+    assert.match(post?.html ?? "", /<h2 id="uebersicht">Übersicht<\/h2>/);
+    assert.deepEqual(post?.headings, [{ id: "uebersicht", text: "Übersicht" }]);
     assert.match(post?.html ?? "", /<table>/);
     assert.match(post?.html ?? "", /<blockquote>/);
 
