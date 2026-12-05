@@ -1,5 +1,5 @@
--- Run once in the Neon SQL editor.
-create table waitlist (
+-- Idempotent schema applied by `bun run db:migrate` (and during `next build` when DATABASE_URL is set).
+create table if not exists waitlist (
   id           bigint generated always as identity primary key,
   email        text not null unique,
   trade        text,
