@@ -125,4 +125,108 @@
       translate: none;
     }
   }
+
+  .blog-prose {
+    color: var(--color-ink-2);
+    font-size: 1.0625rem;
+    line-height: 1.75;
+  }
+  .blog-prose > * + * {
+    margin-top: 1.25rem;
+  }
+  .blog-prose h2 {
+    margin-top: 2.5rem;
+    font-size: 1.5rem;
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+  }
+  .blog-prose h3 {
+    margin-top: 2rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--color-ink);
+  }
+  .blog-prose a {
+    color: var(--color-signal-dark);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .blog-prose a:hover {
+    color: var(--color-ink);
+  }
+  .blog-prose strong {
+    color: var(--color-ink);
+    font-weight: 700;
+  }
+  .blog-prose ul,
+  .blog-prose ol {
+    padding-left: 1.5rem;
+  }
+  .blog-prose ul {
+    list-style: disc;
+  }
+  .blog-prose ol {
+    list-style: decimal;
+  }
+  .blog-prose li + li {
+    margin-top: 0.45rem;
+  }
+  .blog-prose blockquote {
+    border-left: 4px solid var(--color-signal);
+    background: var(--color-shop);
+    border-radius: 0 var(--radius-ui-sm) var(--radius-ui-sm) 0;
+    padding: 0.875rem 1.125rem;
+    color: var(--color-ink);
+  }
+  .blog-prose table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+    display: block;
+    overflow-x: auto;
+  }
+  .blog-prose th,
+  .blog-prose td {
+    border: 1px solid var(--color-line);
+    padding: 0.625rem 0.875rem;
+    text-align: left;
+  }
+  .blog-prose th {
+    background: var(--color-shop);
+    font-weight: 700;
+    color: var(--color-ink);
+  }
+  .blog-prose code {
+    background: var(--color-shop);
+    border-radius: 0.25rem;
+    padding: 0.125rem 0.375rem;
+    font-size: 0.9em;
+  }
+  .blog-prose pre {
+    background: var(--color-ink);
+    color: #fff;
+    border-radius: var(--radius-ui-sm);
+    padding: 1rem 1.25rem;
+    overflow-x: auto;
+  }
+  .blog-prose pre code {
+    background: transparent;
+    padding: 0;
+    color: inherit;
+  }
+  .blog-prose hr {
+    border: 0;
+    border-top: 1px solid var(--color-line);
+    margin: 2rem 0;
+  }
+  .blog-prose img {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--radius-ui);
+    border: 1px solid var(--color-line);
+  }
 }

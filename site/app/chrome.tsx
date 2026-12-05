@@ -45,6 +45,7 @@ export function Header({ cta = true, ctaAfter }: { cta?: boolean; ctaAfter?: str
           <Link href="/#ablauf" className="hidden hover:text-white md:inline">Ablauf</Link>
           <Link href="/#e-rechnung" className="hidden hover:text-white md:inline">E-Rechnung</Link>
           <Link href="/#fragen" className="hidden hover:text-white md:inline">Fragen</Link>
+          <Link href="/blog/" className="hidden hover:text-white md:inline">Blog</Link>
           {cta && (ctaAfter ? <RevealAfter targetId={ctaAfter}>{ctaButton}</RevealAfter> : ctaButton)}
         </nav>
       </div>
@@ -58,6 +59,7 @@ export function Footer() {
       <div className="mx-auto flex max-w-7xl flex-col gap-4 px-5 py-10 text-sm md:flex-row md:items-center md:justify-between md:px-8">
         <span className="font-extrabold uppercase tracking-[0.04em] text-white">Bautackt</span>
         <div className="flex flex-col gap-2 md:flex-row md:gap-7">
+          <Link href="/blog/" className="hover:text-white">Blog</Link>
           <ContactLink className="hover:text-white" />
           <Link href="/impressum/" className="hover:text-white">Impressum</Link>
           <Link href="/datenschutz/" className="hover:text-white">Datenschutz</Link>
