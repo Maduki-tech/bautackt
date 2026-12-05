@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Arrow, ButtonLink, Check, Footer, Header } from "./chrome";
 import { ContactLink } from "./contact-link";
 import { DemoPhone } from "./demo/demo-phone";
+import { WaitlistBand } from "./waitlist-cta";
 
 // The flow as a before/after: what the step costs today, what it costs with Bautackt.
 // `passed` marks the one step whose result is checked; that card goes dark and carries the green proof.
@@ -94,11 +95,11 @@ export default function Home() {
               </p>
               <div id="hero-cta" className="mt-7 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-7 md:mt-9">
                 <ButtonLink href="/demo/" big>Demo starten</ButtonLink>
-                <Link href="#ablauf" className="inline-flex items-center gap-2 font-semibold text-white underline-offset-4 hover:underline">
-                  So läuft ein Auftrag
+                <Link href="#warteliste" className="inline-flex items-center gap-2 font-semibold text-white underline-offset-4 hover:underline">
+                  Direkt auf die Warteliste
                 </Link>
               </div>
-              <p className="mt-4 text-sm text-mute">2 Minuten im Browser, ohne Anmeldung. Danach kannst du dich auf die Warteliste setzen.</p>
+              <p className="mt-4 text-sm text-mute">2 Minuten im Browser, ohne Anmeldung. Oder trag dich direkt kostenlos auf die Warteliste ein.</p>
             </div>
             <div className="flex min-w-0 justify-center">
               <DemoPhone preview />
@@ -203,21 +204,8 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Closing call. */}
-        <section className="bg-signal text-white">
-          <div className="mx-auto flex max-w-7xl flex-col gap-8 px-5 py-16 md:px-8 md:py-20 lg:flex-row lg:items-center lg:justify-between">
-            <div>
-              <h2 className="text-4xl font-extrabold leading-[1.05] tracking-[-0.025em] md:text-5xl">Spiel einen Auftrag durch.</h2>
-              <p className="mt-4 max-w-2xl text-lg leading-relaxed text-white">
-                Einstempeln, Bericht mit Unterschrift, geprüfte E-Rechnung. Wenn es so bei dir laufen soll, trägst du dich am Ende kostenlos auf die Warteliste ein.
-              </p>
-            </div>
-            <Link href="/demo/" className="inline-flex shrink-0 items-center justify-center gap-3 rounded-ui bg-ink px-8 py-[1.125rem] text-lg font-bold text-white transition-colors hover:bg-black">
-              Demo starten
-              <Arrow />
-            </Link>
-          </div>
-        </section>
+        {/* Instant waitlist signup band. */}
+        <WaitlistBand id="warteliste" />
 
         {/* FAQ. */}
         <section id="fragen" className="scroll-mt-16 bg-white">
