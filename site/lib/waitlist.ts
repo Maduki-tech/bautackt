@@ -1,7 +1,9 @@
-import { neon } from "@neondatabase/serverless";
+import postgres from "postgres";
 import { MAIL_FROM, SITE_URL } from "./config";
 
-const sql = process.env.DATABASE_URL ? neon(process.env.DATABASE_URL) : null;
+const sql = process.env.DATABASE_URL
+  ? postgres(process.env.DATABASE_URL, { max: 5, idle_timeout: 20 })
+  : null;
 
 export function validEmail(email: string) {
   return email.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);

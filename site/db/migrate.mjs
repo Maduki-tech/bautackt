@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { neon } from "@neondatabase/serverless";
+import postgres from "postgres";
 
 const url = process.env.DATABASE_URL_UNPOOLED || process.env.DATABASE_URL;
 if (!url) {
@@ -10,7 +10,11 @@ if (!url) {
 
 const schemaPath = resolve(import.meta.dirname, "schema.sql");
 const schema = readFileSync(schemaPath, "utf8");
-const sql = neon(url);
+const sql = postgres(url, { max: 1 });
 
-await sql.query(schema);
-console.log("[db:migrate] applied db/schema.sql");
+try {
+  await sql.unsafe(schema);
+  console.log("[db:migrate] applied db/schema.sql");
+} finally {
+  await sql.end();
+}
