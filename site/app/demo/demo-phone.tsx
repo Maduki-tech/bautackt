@@ -23,16 +23,16 @@ function billableQuarters(minutes: number) {
   return Math.max(1, Math.ceil(minutes / 15));
 }
 
-// `preview`: a still picture for the landing hero, mid-job and offline. Not interactive; /demo/ is the only playable demo.
+// `preview`: a still picture for the landing hero, the validated invoice at the end of a job, offline. Not interactive; /demo/ is the only playable demo.
 export function DemoPhone({ preview = false }: { preview?: boolean }) {
-  const [screen, setScreen] = useState<Screen>(preview ? "timer" : "jobs");
+  const [screen, setScreen] = useState<Screen>(preview ? "invoice" : "jobs");
   const [minutes, setMinutes] = useState(preview ? 74 : 0);
-  const [running, setRunning] = useState(preview);
+  const [running, setRunning] = useState(false);
   const [photos, setPhotos] = useState(0);
   const [note, setNote] = useState("Brenner gereinigt, Dichtungen und Zündelektrode getauscht, Abgasmessung i. O.");
   const [materials] = useState(INITIAL_MATERIALS);
   const [signed, setSigned] = useState(false);
-  const [pending, setPending] = useState(preview ? 1 : 0); // records waiting for sync
+  const [pending, setPending] = useState(preview ? 3 : 0); // records waiting for sync: clock-in, report, invoice
 
   useEffect(() => {
     if (!running || preview) return;
@@ -53,7 +53,7 @@ export function DemoPhone({ preview = false }: { preview?: boolean }) {
 
   return (
     <div
-      {...(preview && { inert: true, role: "img", "aria-label": "Vorschau der App: laufender Auftrag, offline lokal gesichert" })}
+      {...(preview && { inert: true, role: "img", "aria-label": `Vorschau der App: fertige E-Rechnung an ${JOB.customer} über ${euro(netCents + vatCents)}, geprüft und gültig, offline lokal gesichert` })}
       className="w-full max-w-[360px] overflow-hidden rounded-[2.25rem] border-[7px] border-black bg-white text-ink shadow-[0_2px_4px_rgb(0_0_0/0.3),0_32px_60px_-28px_rgb(0_0_0/0.7)]"
     >
       <div className="flex items-center justify-between bg-ink px-5 py-2 text-xs font-semibold text-white">
@@ -64,7 +64,7 @@ export function DemoPhone({ preview = false }: { preview?: boolean }) {
         </span>
       </div>
 
-      <div className={`flex flex-col overflow-y-auto p-5 ${preview ? "h-[400px] lg:h-[500px]" : "h-[640px]"}`}>
+      <div className={`flex flex-col overflow-y-auto p-5 ${preview ? "h-[420px] lg:h-[460px]" : "h-[640px]"}`}>
         {screen === "jobs" && (
           <>
             <h2 className="text-2xl font-extrabold tracking-[-0.01em]">Heute</h2>
@@ -84,23 +84,13 @@ export function DemoPhone({ preview = false }: { preview?: boolean }) {
         {screen === "timer" && (
           <>
             <p className="text-sm text-soft">{JOB.customer}</p>
-            {preview ? (
-              <p className="text-xl font-extrabold leading-tight">{JOB.task}</p>
-            ) : (
-              <h2 className="text-xl font-extrabold leading-tight">{JOB.task}</h2>
-            )}
+            <h2 className="text-xl font-extrabold leading-tight">{JOB.task}</h2>
             <div className="my-auto text-center">
               <p className="text-7xl font-extrabold tracking-[-0.03em] tabular-nums">
                 {String(Math.floor(minutes / 60)).padStart(2, "0")}:{String(minutes % 60).padStart(2, "0")}
               </p>
               <p className="mt-2 text-sm font-semibold text-soft">{running ? "Zeit läuft" : minutes ? "Pausiert" : "Bereit"}</p>
             </div>
-            {preview && (
-                <p className="mb-4 flex items-center gap-2 rounded-ui-sm bg-ink px-3 py-2.5 text-base font-bold text-white">
-                  <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-mute" />
-                  Kein Netz · Einstempeln lokal gesichert
-                </p>
-            )}
             {!running ? (
               <button
                 onClick={() => {
@@ -174,8 +164,8 @@ export function DemoPhone({ preview = false }: { preview?: boolean }) {
 
         {screen === "invoice" && (
           <>
-            <h2 className="text-xl font-extrabold">E-Rechnung</h2>
-            <p className="text-sm text-soft">an {JOB.customer}</p>
+            {preview ? <p className="text-xl font-extrabold">E-Rechnung</p> : <h2 className="text-xl font-extrabold">E-Rechnung</h2>}
+            <p className="text-sm text-soft">an {JOB.customer} · {JOB.task}</p>
             <div className="mt-4 space-y-1 rounded-ui bg-shop p-4 text-sm tabular-nums">
               <Row label={`Arbeitszeit ${(quarters / 4).toLocaleString("de-DE")} h × ${euro(RATE_CENTS)}`} value={euro(laborCents)} />
               {materials.map((m) => (
@@ -190,9 +180,12 @@ export function DemoPhone({ preview = false }: { preview?: boolean }) {
               <Check className="h-5 w-5 shrink-0" /> ZUGFeRD 2.3 (EN 16931) geprüft, gültig
             </div>
             <p className="mt-2 text-xs text-soft">Bericht-PDF mit Fotos und Unterschrift hängt an.</p>
-            <button onClick={() => save("sent")} className={`${buttonClass} mt-auto py-4`}>
-              Per E-Mail senden
-            </button>
+            {/* The preview has no button: the hero CTA is the page's one red action. */}
+            {!preview && (
+              <button onClick={() => save("sent")} className={`${buttonClass} mt-auto py-4`}>
+                Per E-Mail senden
+              </button>
+            )}
           </>
         )}
 

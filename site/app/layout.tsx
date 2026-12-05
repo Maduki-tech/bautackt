@@ -8,7 +8,7 @@ const archivo = Archivo({ variable: "--font-archivo", subsets: ["latin"], weight
 export const metadata: Metadata = {
   title: "Bautackt: Stempeln, Baustellenbericht, E-Rechnung für SHK-Betriebe",
   description:
-    "Die Baustellen-App für SHK-Betriebe mit 1 bis 10 Leuten. Funktioniert auch im Keller ohne Netz.",
+    "Stempeln, Bericht und geprüfte E-Rechnung noch beim Kunden. Für SHK-Betriebe mit 1 bis 10 Leuten, auch im Keller ohne Netz.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

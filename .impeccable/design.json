@@ -214,10 +214,6 @@
         "displayName": "Body",
         "purpose": "Step text and list descriptions."
       },
-      "label": {
-        "displayName": "Label",
-        "purpose": "Uppercase spec-strip terms only."
-      },
       "wordmark": {
         "displayName": "Wordmark",
         "purpose": "BAUTACKT in header, footer, phone status bar."
@@ -309,14 +305,6 @@
       "css": ".ds-header { font-family: Archivo, ui-sans-serif, system-ui, sans-serif; display: flex; align-items: center; justify-content: space-between; height: 64px; padding: 0 32px; background: #16191c; border-bottom: 1px solid #3b4248; } .ds-wordmark { color: #fff; font-weight: 800; font-size: 1.25rem; text-transform: uppercase; letter-spacing: 0.04em; text-decoration: none; } .ds-nav { display: flex; align-items: center; gap: 28px; font-size: 0.95rem; font-weight: 500; } .ds-nav a { color: #a3abb3; text-decoration: none; } .ds-nav a:hover { color: #fff; } .ds-nav .ds-nav-cta { display: inline-flex; align-items: center; gap: 12px; background: #d8141e; color: #fff; font-weight: 700; padding: 0.625rem 1.25rem; transition: background-color 150ms; } .ds-nav .ds-nav-cta:hover { background: #b00f18; color: #fff; } .ds-nav a:focus-visible { outline: 3px solid #d8141e; outline-offset: 3px; }"
     },
     {
-      "name": "Spec Strip",
-      "kind": "custom",
-      "refersTo": "spec-cell",
-      "description": "Product facts as a definition list on workshop grey, divided by hairlines.",
-      "html": "<dl class=\"ds-spec\"><div><dt>Gemacht für</dt><dd>SHK-Betriebe, 1 bis 10 Leute</dd></div><div><dt>Ohne Netz</dt><dd>Alles wird zuerst auf dem Handy gespeichert</dd></div><div><dt>Export</dt><dd>DATEV für den Steuerberater</dd></div></dl>",
-      "css": ".ds-spec { font-family: Archivo, ui-sans-serif, system-ui, sans-serif; display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; background: #eef0f2; color: #16191c; border-bottom: 1px solid #d4d8dc; } .ds-spec > div { padding: 24px; } .ds-spec > div + div { border-left: 1px solid #d4d8dc; } .ds-spec dt { font-size: 0.875rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: #4f5861; } .ds-spec dd { margin: 6px 0 0; font-size: 1.125rem; font-weight: 600; line-height: 1.375; }"
-    },
-    {
       "name": "Numbered Step",
       "kind": "card",
       "refersTo": "example-chip",
@@ -351,7 +339,7 @@
   ],
   "narrative": {
     "northStar": "The Tool Case",
-    "overview": "Bautackt dresses like the gear a Meister already trusts: a dark anthracite case, one red signal, and the facts printed on it like a spec plate. The register is Würth, Hilti, Festool. It sells reliability by looking reliable: heavy plain statements, square edges, information set as data rather than decoration. Nothing on the surface is playful, soft, or ornamental.\n\nPages alternate full-bleed bands between anthracite (ink, ink-2) and workshop light (shop grey, white). Each band carries one heavy headline, one sentence of sub, and one structured block: a spec strip, a numbered sequence, a ruled list, a table. Thick 4px rules mark the start of every sequence; 1px hairlines divide its rows. The only image is the product itself, a live clickable phone running the real flow.\n\nRed is a tool, not a mood. It marks the one primary action on a screen, the key emphasis in a headline, step numbers, and deadline years. Green appears only as proof that something passed (a valid invoice, a confirmed signup).",
+    "overview": "Bautackt dresses like the gear a Meister already trusts: a dark anthracite case, one red signal, and the facts printed on it like a spec plate. The register is Würth, Hilti, Festool. It sells reliability by looking reliable: heavy plain statements, square edges, information set as data rather than decoration. Nothing on the surface is playful, soft, or ornamental.\n\nPages alternate full-bleed bands between anthracite (ink, ink-2) and workshop light (shop grey, white). Each band carries one heavy headline, one sentence of sub, and one structured block: a before/after table, a ruled list, a table. Thick 4px rules mark the start of every sequence; 1px hairlines divide its rows. The only image is the product itself, a phone running the real flow: a still of the validated invoice on the landing page, live and clickable on the demo page.\n\nRed is a tool, not a mood. It marks the one primary action on a screen, the key emphasis in a headline, step numbers, and deadline years. Green appears only as proof that something passed (a valid invoice, a confirmed signup).",
     "keyCharacteristics": [
       "Anthracite and workshop grey bands, full bleed, no gradients.",
       "One signal red for action and emphasis; green only for passed checks.",

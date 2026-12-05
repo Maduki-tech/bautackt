@@ -3,32 +3,30 @@ import { Arrow, ButtonLink, Check, Footer, Header } from "./chrome";
 import { ContactLink } from "./contact-link";
 import { DemoPhone } from "./demo/demo-phone";
 
-const specs = [
-  { k: "Gemacht für", v: "SHK-Betriebe, 1 bis 10 Leute" },
-  { k: "Ohne Netz", v: "Alles wird zuerst auf dem Handy gespeichert" },
-  { k: "E-Rechnung", v: "ZUGFeRD und XRechnung, geprüft vor dem Versand" },
-  { k: "Export", v: "DATEV für den Steuerberater" },
-];
-
+// The flow as a before/after: what the step costs today, what it costs with Bautackt.
 const steps = [
   {
     title: "Stempeln",
-    text: "Ein Tipp beim Kunden, die Zeit läuft pro Auftrag. Pausen und Korrekturen werden protokolliert.",
+    before: "Stundenzettel im Transporter, abends im Büro abtippen.",
+    after: "Ein Tipp beim Kunden, die Zeit läuft pro Auftrag. Pausen und Korrekturen werden protokolliert.",
     detail: "08:02 eingestempelt · Wartung Gasbrennwertkessel",
   },
   {
     title: "Baustellenbericht",
-    text: "Fotos, Notiz, verbautes Material und die Unterschrift vom Kunden. Fertig als PDF, noch beim Kunden.",
+    before: "Abends aus dem Gedächtnis schreiben, die Fotos liegen irgendwo im Handy.",
+    after: "Fotos, Notiz, verbautes Material und die Unterschrift vom Kunden. Fertig als PDF, noch vor Ort.",
     detail: "3 Fotos · 2 Positionen Material · unterschrieben",
   },
   {
     title: "E-Rechnung",
-    text: "Aus Zeit und Material wird die Rechnung. Der Validator prüft sie, erst dann geht sie per E-Mail raus.",
+    before: "Später im Büro aus Zetteln und Bericht zusammentippen.",
+    after: "Entsteht aus Zeit und Material. Der Validator prüft sie, erst dann geht sie per E-Mail raus.",
     detail: "XRechnung RE-2026-0412 · gültig",
   },
   {
     title: "DATEV-Export",
-    text: "Am Monatsende ein sauberer Export für den Steuerberater. Verschickte Rechnungen bleiben unverändert archiviert.",
+    before: "Rechnungen zusammensuchen und dem Steuerberater bringen.",
+    after: "Am Monatsende ein sauberer Export. Verschickte Rechnungen bleiben unverändert archiviert.",
     detail: "Export November · GoBD-archiviert",
   },
 ];
@@ -82,17 +80,17 @@ export default function Home() {
     <>
       <Header ctaAfter="hero-cta" />
       <main className="flex-1">
-        {/* Hero: claim left, a still of the app right. The playable demo lives on /demo/. */}
+        {/* Hero: the outcome left, the finished invoice right. The playable demo lives on /demo/. */}
         <section className="bg-ink text-white">
-          <div className="mx-auto grid max-w-7xl items-start gap-6 px-5 py-8 md:gap-12 md:px-8 md:py-20 lg:grid-cols-[1fr_auto] lg:gap-20">
+          <div className="mx-auto grid max-w-7xl items-start gap-8 px-5 py-8 md:gap-12 md:px-8 md:py-20 lg:grid-cols-[1fr_auto] lg:gap-20">
             <div className="min-w-0">
-              <h1 className="max-w-3xl text-[clamp(2rem,11vw,2.75rem)] font-extrabold leading-[1.02] tracking-[-0.03em] md:text-7xl">
-                Die <span className="whitespace-nowrap">Baustellen-App,</span> die <span className="text-signal">nichts verliert.</span>
+              <h1 className="max-w-4xl text-[clamp(2rem,11vw,2.75rem)] font-extrabold leading-[1.02] tracking-[-0.03em] md:text-7xl">
+                Rechnung fertig, <span className="text-signal">bevor du vom Hof fährst.</span>
               </h1>
-              <p className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-mute md:text-xl">
-                Stempeln, Baustellenbericht, E-Rechnung und DATEV-Export für SHK-Betriebe. Funktioniert auch im Heizungskeller ohne Netz.
+              <p className="mt-5 max-w-xl text-pretty text-lg leading-relaxed text-mute md:mt-6 md:text-xl">
+                Für SHK-Betriebe: Stempeln, Bericht mit Unterschrift und geprüfte E-Rechnung in einem Ablauf auf dem Handy. Auch im Heizungskeller ohne Netz geht nichts verloren.
               </p>
-              <div id="hero-cta" className="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-7">
+              <div id="hero-cta" className="mt-7 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-7 md:mt-9">
                 <ButtonLink href="/demo/" big>Demo starten</ButtonLink>
                 <Link href="#ablauf" className="inline-flex items-center gap-2 font-semibold text-white underline-offset-4 hover:underline">
                   So läuft ein Auftrag
@@ -106,41 +104,43 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Spec strip. */}
-        <section className="border-b border-line bg-shop">
-          <dl className="mx-auto grid max-w-7xl grid-cols-1 px-5 sm:grid-cols-2 md:px-8 lg:grid-cols-4">
-            {specs.map((s, i) => (
-              <div key={s.k} className={`py-6 lg:px-6 ${i > 0 ? "border-t border-line sm:border-t-0" : ""} ${i % 2 === 1 ? "sm:border-l sm:pl-6" : ""} ${i === 2 ? "lg:border-l" : ""} ${i === 0 ? "lg:pl-0" : ""} ${i >= 2 ? "sm:border-t lg:border-t-0" : ""} border-line`}>
-                <dt className="text-sm font-semibold uppercase tracking-[0.08em] text-soft">{s.k}</dt>
-                <dd className="mt-1.5 text-lg font-semibold leading-snug">{s.v}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-
-        {/* Flow. */}
+        {/* Flow, as before/after. */}
         <section id="ablauf" className="scroll-mt-16 bg-white">
           <div className="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-28">
             <h2 className="max-w-3xl text-4xl font-extrabold leading-[1.05] tracking-[-0.025em] md:text-5xl">
               Ein Auftrag, ein Weg. Vom Keller bis zum Steuerberater.
             </h2>
-            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-soft">
-              Kein Stundenzettel im Transporter, kein Bericht am Abend aus dem Gedächtnis, kein doppeltes Abtippen.
+            <p className="mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-soft">
+              Was sonst später im Büro liegen bleibt, ist mit Bautackt beim Kunden erledigt.
             </p>
-            <ol className="mt-14 grid gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-4">
-              {steps.map((s, i) => (
-                <li key={s.title} className="border-t-4 border-ink pt-5">
-                  <h3 className="flex items-baseline gap-3 text-2xl font-extrabold tracking-[-0.01em]">
-                    <span className="tabular-nums text-signal">{i + 1}</span>
-                    {s.title}
-                  </h3>
-                  <p className="mt-3 leading-relaxed text-soft">{s.text}</p>
-                  <p className="mt-5 rounded-ui-sm bg-shop px-3 py-2.5 text-sm text-soft">
-                    <span className="font-semibold text-ink">Beispiel:</span> {s.detail}
-                  </p>
-                </li>
-              ))}
-            </ol>
+            <div className="mt-14 border-t-4 border-ink">
+              <div className="hidden grid-cols-[15rem_1fr_1fr] gap-10 border-b border-line py-4 text-sm font-bold lg:grid" aria-hidden>
+                <span />
+                <span className="text-soft">Bisher</span>
+                <span>Mit Bautackt</span>
+              </div>
+              <ol>
+                {steps.map((s, i) => (
+                  <li key={s.title} className="grid gap-4 border-b border-line py-8 lg:grid-cols-[15rem_1fr_1fr] lg:gap-10">
+                    <h3 className="flex items-baseline gap-3 text-2xl font-extrabold tracking-[-0.01em]">
+                      <span className="tabular-nums text-signal">{i + 1}</span>
+                      {s.title}
+                    </h3>
+                    <div>
+                      <p className="text-sm font-bold text-soft lg:sr-only">Bisher</p>
+                      <p className="mt-1 text-pretty leading-relaxed text-soft lg:mt-0">{s.before}</p>
+                    </div>
+                    <div>
+                      <p className="text-sm font-bold lg:sr-only">Mit Bautackt</p>
+                      <p className="mt-1 text-pretty leading-relaxed lg:mt-0">{s.after}</p>
+                      <p className="mt-4 text-pretty rounded-ui-sm bg-shop px-3 py-2.5 text-sm text-soft">
+                        <span className="font-semibold text-ink">Beispiel:</span> {s.detail}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
           </div>
         </section>
 
@@ -192,7 +192,7 @@ export default function Home() {
           <div className="mx-auto flex max-w-7xl flex-col gap-8 px-5 py-16 md:px-8 md:py-20 lg:flex-row lg:items-center lg:justify-between">
             <div>
               <h2 className="text-4xl font-extrabold leading-[1.05] tracking-[-0.025em] md:text-5xl">Spiel einen Auftrag durch.</h2>
-              <p className="mt-4 max-w-2xl text-lg leading-relaxed text-white/90">
+              <p className="mt-4 max-w-2xl text-lg leading-relaxed text-white">
                 Einstempeln, Bericht mit Unterschrift, geprüfte E-Rechnung. Wenn es so bei dir laufen soll, trägst du dich am Ende kostenlos auf die Warteliste ein.
               </p>
             </div>
@@ -222,7 +222,7 @@ export default function Home() {
                       <path d="M12 4v16M4 12h16" />
                     </svg>
                   </summary>
-                  <p className="faq-answer -mt-2 pb-6 text-lg leading-relaxed text-soft">{f.a}</p>
+                  <p className="faq-answer pb-6 text-lg leading-relaxed text-soft">{f.a}</p>
                 </details>
               ))}
             </div>

@@ -59,7 +59,6 @@
     border-color: var(--color-ink);
   }
   .faq::details-content {
-    display: flow-root; /* keeps the answer's negative margin from leaking out while closed */
     block-size: 0;
     overflow: clip;
     transition:
