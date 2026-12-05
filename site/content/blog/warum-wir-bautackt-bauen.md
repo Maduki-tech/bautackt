@@ -21,4 +21,4 @@ Bautackt ist derzeit in der Vorbereitungsphase. Bevor wir die eigentliche Androi
 
 In diesem Blog halten wir künftig fest, was sich am Produkt tut, welche Fristen bei E-Rechnung, GoBD und Arbeitszeiterfassung gelten und wie kleine Betriebe mit 1 bis 10 Leuten den Papierkram nach Feierabend abbauen.
 
-Wenn Sie sich den Ablauf anschauen möchten, starten Sie einfach die Demo und tragen Sie sich danach auf die Warteliste ein.
+Wenn du dir den Ablauf anschauen willst, starte einfach die Demo und trag dich danach auf die Warteliste ein.

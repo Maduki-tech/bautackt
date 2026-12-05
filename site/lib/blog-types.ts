@@ -6,6 +6,11 @@ export interface BlogSource {
   url: string;
 }
 
+export interface BlogHeading {
+  id: string;
+  text: string;
+}
+
 export interface BlogPostSummary {
   slug: string;
   title: string;
@@ -21,4 +26,5 @@ export interface BlogPostSummary {
 export interface BlogPost extends BlogPostSummary {
   markdown: string;
   html: string;
+  headings: BlogHeading[];
 }
