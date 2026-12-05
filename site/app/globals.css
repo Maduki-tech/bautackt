@@ -48,7 +48,7 @@
   }
 }
 
-/* FAQ accordion. Browsers without ::details-content just snap open, as before. */
+/* FAQ accordion, also used by the "Und bisher?" toggle on the flow cards. Browsers without ::details-content just snap open, as before. */
 @layer components {
   .faq {
     interpolate-size: allow-keywords;
@@ -58,14 +58,16 @@
   .faq[open] {
     border-color: var(--color-ink);
   }
-  .faq::details-content {
+  .faq::details-content,
+  .step-more::details-content {
     block-size: 0;
     overflow: clip;
     transition:
       block-size 220ms cubic-bezier(0.4, 0, 0.2, 1),
       content-visibility 220ms allow-discrete;
   }
-  .faq[open]::details-content {
+  .faq[open]::details-content,
+  .step-more[open]::details-content {
     block-size: auto;
     transition:
       block-size 380ms cubic-bezier(0.16, 1, 0.3, 1);
@@ -73,7 +75,8 @@
   .faq-icon {
     transition: transform 220ms cubic-bezier(0.4, 0, 0.2, 1);
   }
-  .faq[open] .faq-icon {
+  .faq[open] .faq-icon,
+  .step-more[open] .faq-icon {
     transform: rotate(45deg);
     transition: transform 380ms cubic-bezier(0.16, 1, 0.3, 1);
   }
@@ -84,7 +87,8 @@
       opacity 200ms ease-out,
       translate 220ms cubic-bezier(0.4, 0, 0.2, 1);
   }
-  .faq[open] .faq-answer {
+  .faq[open] .faq-answer,
+  .step-more[open] .faq-answer {
     opacity: 1;
     translate: 0 0;
     transition:
@@ -93,7 +97,8 @@
   }
   /* Closed content is skipped from rendering, so give the fade a start value. */
   @starting-style {
-    .faq[open] .faq-answer {
+    .faq[open] .faq-answer,
+    .step-more[open] .faq-answer {
       opacity: 0;
       translate: 0 -0.375rem;
     }
@@ -107,12 +112,16 @@
   @media (prefers-reduced-motion: reduce) {
     .faq::details-content,
     .faq[open]::details-content,
+    .step-more::details-content,
+    .step-more[open]::details-content,
     .faq-icon,
-    .faq[open] .faq-icon {
+    .faq[open] .faq-icon,
+    .step-more[open] .faq-icon {
       transition: none;
     }
     .faq-answer,
-    .faq[open] .faq-answer {
+    .faq[open] .faq-answer,
+    .step-more[open] .faq-answer {
       translate: none;
     }
   }

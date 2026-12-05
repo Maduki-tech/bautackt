@@ -391,7 +391,7 @@
       "Don't round corners on anything except the device frame.",
       "Don't add drop shadows to panels, buttons, or cards; the device shadow is the only one.",
       "Don't use gradients, glass, blur, or pastel tints.",
-      "Don't put list items in boxed cards; use rules and hairlines.",
+      "Don't put list items in boxed cards; use rules and hairlines. The flow cards are the single exception.",
       "Don't use green for anything that was not checked and passed.",
       "Don't bring back the hand-drawn, marker-and-magnet look of the rejected first round; this world replaced it."
     ]

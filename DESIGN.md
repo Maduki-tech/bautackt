@@ -128,9 +128,9 @@ components:
 
 Bautackt dresses like the gear a Meister already trusts: a dark anthracite case, one red signal, and the facts printed on it like a spec plate. The register is Würth, Hilti, Festool. It sells reliability by looking reliable: heavy plain statements, solid rounded controls on square bands, information set as data rather than decoration. Nothing on the surface is playful, soft, or ornamental.
 
-Pages alternate full-bleed bands between anthracite (ink, ink-2) and workshop light (shop grey, white). Each band carries one heavy headline, one sentence of sub, and one structured block: a before/after table, a ruled list, a table. Thick 4px rules mark the start of every sequence; 1px hairlines divide its rows. The only image is the product itself, a phone running the real flow: a still of the finished, validated invoice on the landing page, live and clickable on the demo page.
+Pages alternate full-bleed bands between anthracite (ink, ink-2) and workshop light (shop grey, white). Each band carries one heavy headline, one sentence of sub, and one structured block: the flow cards, a ruled list, a table. Thick 4px rules mark the start of every sequence; 1px hairlines divide its rows. The only image is the product itself, a phone running the real flow: a still of the finished, validated invoice on the landing page, live and clickable on the demo page.
 
-Red is a tool, not a mood. It marks the one primary action on a screen, the key emphasis in a headline, step numbers, and deadline years. Green appears only as proof that something passed (a valid invoice, a confirmed signup).
+Red is a tool, not a mood. It marks the one primary action on a screen, the key emphasis in a headline, and deadline years. Green appears only as proof that something passed (a valid invoice, a confirmed signup).
 
 **Key Characteristics:**
 - Anthracite and workshop grey bands, full bleed, no gradients.
@@ -145,11 +145,11 @@ Red is a tool, not a mood. It marks the one primary action on a screen, the key 
 A near-monochrome anthracite ladder with one hard red and one functional green.
 
 ### Primary
-- **Signal Red** (signal): the primary action fill, headline emphasis words, step numbers, deadline years, check icons, FAQ toggles, selection highlight, focus ring, caret. Also the one full-bleed closing band.
+- **Signal Red** (signal): the primary action fill, headline emphasis words, deadline years, check icons, FAQ toggles, selection highlight, focus ring, caret. Also the one full-bleed closing band.
 - **Pressed Red** (signal-dark): hover and active state of the primary action; error text on white.
 
 ### Tertiary
-- **Passed Green** (ok): only for a result that has been verified. The validated-invoice banner, the signup success panel, the Einstempeln button in the demo. Never decorative.
+- **Passed Green** (ok): only for a result that has been verified. The validated-invoice banner, the "Geprüft und gültig" badge on the E-Rechnung flow card, the signup success panel, the Einstempeln button in the demo. Never decorative.
 
 ### Neutral
 - **Anthracite** (ink): page text on light grounds, header, footer, hero band, the 4px sequence rules, the secondary button on red.
@@ -177,7 +177,7 @@ A near-monochrome anthracite ladder with one hard red and one functional green.
 ### Hierarchy
 - **Display** (800, 2rem to 4.5rem, 1.02; the floor keeps every word on one line at 320px): the hero headline only. Two lines, one red phrase.
 - **Headline** (800, 2.25rem to 3rem, 1.05): one per band. Short declarative sentences.
-- **Title** (800, 1.5rem): step titles in a sequence, paired with a red tabular step number.
+- **Title** (800, 1.5rem): titles in a sequence and on the flow cards, under a quiet slate "Schritt n" label in tabular figures.
 - **Title Small** (700, 1.25rem): ruled list items and FAQ questions.
 - **Figure** (800, 3rem, tabular figures): years and numbers that are the point of a row, in signal red. The demo timer uses the same voice at 4.5rem.
 - **Body Large** (400, 1.125rem, 1.625): band sub copy, max width about 36rem to 42rem.
@@ -193,7 +193,7 @@ A near-monochrome anthracite ladder with one hard red and one functional green.
 
 A centered container of 80rem with 1.25rem gutters on phones and 2rem from md up. Bands are full bleed; content sits in the container. Band padding is 5rem vertical on phones and 7rem from md up (the hero is tighter: 2rem to 5rem, so the demo phone sits in the first viewport).
 
-Bands with a headline and a structured block use an asymmetric two-column grid on large screens, 0.8fr text to 1.2fr block, with a 3.5rem gap. The flow is a before/after table: step title, "Bisher", "Mit Bautackt" in three columns on large screens, stacked with inline labels on smaller ones. Everything stacks to one column on phones, with the demo phone below the hero copy.
+Bands with a headline and a structured block use an asymmetric two-column grid on large screens, 0.8fr text to 1.2fr block, with a 3.5rem gap. The flow is a row of four step cards on large screens, a 2×2 grid on tablets, and a sideways snap-scroll strip on phones. Everything stacks to one column on phones, with the demo phone below the hero copy.
 
 Anchored sections carry a 4rem scroll margin so the sticky header does not cover their headline.
 
@@ -236,8 +236,8 @@ Heavy and solid, like a switch on a machine.
 - **Header:** sticky, 4rem tall, ink ground with a steel bottom hairline. Wordmark left; anchor links in muted text (0.95rem, 500) that turn white on hover, hidden below md; the primary button at the right end, dropped on the demo page and hidden on the landing page while the hero CTA is in view, so the first viewport has one red button.
 - **Footer:** ink ground, white wordmark, muted links.
 
-### Before/After Flow
-The four steps as rows under one 4px ink rule, divided by hairlines. Each row: a red tabular number beside an 800 title, the "Bisher" line in slate, the "Mit Bautackt" line in ink, and a "Beispiel" chip on workshop grey that shows a real data line. Only honest contrasts, no invented time savings.
+### Flow Cards
+The four steps as flat cards on workshop grey (md radius, no shadow, no border), read left to right. Front of each card: slate "Schritt n" with a small arrow to the next step, an 800 title, the "Mit Bautackt" sentence in ink, then a hairline, a small "So steht es in der App" label, and one or two plain lines of real example data, written as short phrases rather than dot-separated tags. A "Und bisher?" toggle (red plus that turns into an x, same motion as the FAQ) reveals the old way in slate. The E-Rechnung card is the one dark card (ink ground, white title, muted secondary text, steel hairline) and carries a small green "Geprüft und gültig" badge with a check under its invoice number: the step where the product checks something is the step that gets colour, following the Earned Green Rule. Red stays limited to the toggle icons. Cards share subgrid rows so titles, hairlines, and toggles line up, and opening one card does not shift the others. Only honest contrasts, no invented time savings. This is the one place list items sit in cards, at the user's request.
 
 ### Ruled List and Table
 On dark: steel hairlines above, between, and below; a red check icon leads each bold title. On light: a 4px ink rule on top, hairline rows, red figure column for years.
@@ -261,6 +261,6 @@ The signature component and the only image. A phone standing directly on the ink
 - **Don't** round bands, rules, or hairlines, and don't use pill shapes or mix radii beyond sm, md, and device.
 - **Don't** add drop shadows to panels, buttons, or cards; the device shadow is the only one.
 - **Don't** use gradients, glass, blur, or pastel tints.
-- **Don't** put list items in boxed cards; use rules and hairlines.
+- **Don't** put list items in boxed cards; use rules and hairlines. The flow cards are the single exception.
 - **Don't** use green for anything that was not checked and passed.
 - **Don't** bring back the hand-drawn, marker-and-magnet look of the rejected first round; this world replaced it.

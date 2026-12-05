@@ -4,30 +4,32 @@ import { ContactLink } from "./contact-link";
 import { DemoPhone } from "./demo/demo-phone";
 
 // The flow as a before/after: what the step costs today, what it costs with Bautackt.
-const steps = [
+// `passed` marks the one step whose result is checked; that card goes dark and carries the green proof.
+const steps: { title: string; before: string; after: string; detail: string[]; passed?: string }[] = [
   {
     title: "Stempeln",
     before: "Stundenzettel im Transporter, abends im Büro abtippen.",
     after: "Ein Tipp beim Kunden, die Zeit läuft pro Auftrag. Pausen und Korrekturen werden protokolliert.",
-    detail: "08:02 eingestempelt · Wartung Gasbrennwertkessel",
+    detail: ["Wartung Gasbrennwertkessel", "Eingestempelt um 08:02"],
   },
   {
     title: "Baustellenbericht",
     before: "Abends aus dem Gedächtnis schreiben, die Fotos liegen irgendwo im Handy.",
     after: "Fotos, Notiz, verbautes Material und die Unterschrift vom Kunden. Fertig als PDF, noch vor Ort.",
-    detail: "3 Fotos · 2 Positionen Material · unterschrieben",
+    detail: ["3 Fotos, 2 Materialpositionen", "Vom Kunden unterschrieben"],
   },
   {
     title: "E-Rechnung",
     before: "Später im Büro aus Zetteln und Bericht zusammentippen.",
     after: "Entsteht aus Zeit und Material. Der Validator prüft sie, erst dann geht sie per E-Mail raus.",
-    detail: "XRechnung RE-2026-0412 · gültig",
+    detail: ["XRechnung RE-2026-0412"],
+    passed: "Geprüft und gültig",
   },
   {
     title: "DATEV-Export",
     before: "Rechnungen zusammensuchen und dem Steuerberater bringen.",
     after: "Am Monatsende ein sauberer Export. Verschickte Rechnungen bleiben unverändert archiviert.",
-    detail: "Export November · GoBD-archiviert",
+    detail: ["Export für November", "Rechnungen nach GoBD archiviert"],
   },
 ];
 
@@ -113,34 +115,48 @@ export default function Home() {
             <p className="mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-soft">
               Was sonst später im Büro liegen bleibt, ist mit Bautackt beim Kunden erledigt.
             </p>
-            <div className="mt-14 border-t-4 border-ink">
-              <div className="hidden grid-cols-[15rem_1fr_1fr] gap-10 border-b border-line py-4 text-sm font-bold lg:grid" aria-hidden>
-                <span />
-                <span className="text-soft">Bisher</span>
-                <span>Mit Bautackt</span>
-              </div>
-              <ol>
-                {steps.map((s, i) => (
-                  <li key={s.title} className="grid gap-4 border-b border-line py-8 lg:grid-cols-[15rem_1fr_1fr] lg:gap-10">
-                    <h3 className="flex items-baseline gap-3 text-2xl font-extrabold tracking-[-0.01em]">
-                      <span className="tabular-nums text-signal">{i + 1}</span>
-                      {s.title}
-                    </h3>
-                    <div>
-                      <p className="text-sm font-bold text-soft lg:sr-only">Bisher</p>
-                      <p className="mt-1 text-pretty leading-relaxed text-soft lg:mt-0">{s.before}</p>
+            {/* Cards left to right; phones scroll sideways. The old way sits behind a toggle so the front stays scannable. */}
+            <ol className="-mx-5 mt-12 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-4 md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-4">
+              {steps.map((s, i) => {
+                const dark = Boolean(s.passed);
+                return (
+                  <li
+                    key={s.title}
+                    className={`flex w-[82%] shrink-0 snap-start flex-col rounded-ui p-6 md:row-span-5 md:grid md:w-auto md:grid-rows-subgrid md:gap-0 ${dark ? "bg-ink text-white" : "bg-shop"}`}
+                  >
+                    <div className={`flex items-center justify-between text-sm font-semibold tabular-nums ${dark ? "text-mute" : "text-soft"}`}>
+                      <span>Schritt {i + 1}</span>
+                      {i < steps.length - 1 && <Arrow className="h-4 w-4 md:hidden lg:block" />}
                     </div>
-                    <div>
-                      <p className="text-sm font-bold lg:sr-only">Mit Bautackt</p>
-                      <p className="mt-1 text-pretty leading-relaxed lg:mt-0">{s.after}</p>
-                      <p className="mt-4 text-pretty rounded-ui-sm bg-shop px-3 py-2.5 text-sm text-soft">
-                        <span className="font-semibold text-ink">Beispiel:</span> {s.detail}
-                      </p>
+                    <h3 className="mt-6 text-2xl font-extrabold tracking-[-0.02em]">{s.title}</h3>
+                    <p className="mb-5 mt-3 text-pretty leading-relaxed md:mb-0">{s.after}</p>
+                    <div className={`mt-auto pt-4 md:mt-5 md:self-end border-t text-sm tabular-nums ${dark ? "border-steel text-mute" : "border-line text-soft"}`}>
+                      <p className={`text-xs font-semibold ${dark ? "text-white" : "text-ink"}`}>So steht es in der App</p>
+                      <ul className="mt-1.5 space-y-0.5">
+                        {s.detail.map((d) => (
+                          <li key={d}>{d}</li>
+                        ))}
+                      </ul>
+                      {s.passed && (
+                        <p className="mt-2 inline-flex items-center gap-1 rounded-ui-sm bg-ok py-0.5 pl-1.5 pr-2 font-semibold text-white">
+                          <Check className="h-3.5 w-3.5" />
+                          {s.passed}
+                        </p>
+                      )}
                     </div>
+                    <details className="step-more mt-4">
+                      <summary className="flex cursor-pointer list-none items-center gap-2 text-sm font-semibold [&::-webkit-details-marker]:hidden">
+                        <svg viewBox="0 0 24 24" className="faq-icon h-4 w-4 text-signal" fill="none" stroke="currentColor" strokeWidth={2.6} aria-hidden>
+                          <path d="M12 4v16M4 12h16" />
+                        </svg>
+                        Und bisher?
+                      </summary>
+                      <p className={`faq-answer pt-3 text-pretty text-sm leading-relaxed ${dark ? "text-mute" : "text-soft"}`}>{s.before}</p>
+                    </details>
                   </li>
-                ))}
-              </ol>
-            </div>
+                );
+              })}
+            </ol>
           </div>
         </section>
 
