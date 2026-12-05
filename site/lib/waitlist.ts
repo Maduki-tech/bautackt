@@ -1,9 +1,26 @@
-import postgres from "postgres";
+import postgres, { type Sql } from "postgres";
 import { MAIL_FROM, SITE_URL } from "./config";
 
-const sql = process.env.DATABASE_URL
-  ? postgres(process.env.DATABASE_URL, { max: 5, idle_timeout: 20 })
-  : null;
+let cachedUrl: string | undefined;
+let cachedSql: Sql | null = null;
+
+function getSql(): Sql | null {
+  const url = process.env.DATABASE_URL;
+  if (!url) return null;
+  if (cachedSql && cachedUrl === url) return cachedSql;
+  cachedUrl = url;
+  cachedSql = postgres(url, { max: 5, idle_timeout: 20 });
+  return cachedSql;
+}
+
+/** Closes the cached Postgres pool. Intended for clean test teardown. */
+export async function closeWaitlistDb() {
+  if (!cachedSql) return;
+  const sql = cachedSql;
+  cachedSql = null;
+  cachedUrl = undefined;
+  await sql.end();
+}
 
 export function validEmail(email: string) {
   return email.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
@@ -12,9 +29,19 @@ export function validEmail(email: string) {
 // Only values from the dropdowns are stored; anything else becomes null.
 export const pick = (value: string, allowed: string[]) => (allowed.includes(value) ? value : null);
 
+export type AddSignupOptions = {
+  sendMail?: (to: string, link: string) => Promise<void>;
+};
+
 /** Stores an unconfirmed signup and mails the double opt-in link. Already confirmed addresses are left alone. */
-export async function addSignup(email: string, trade: string | null, size: string | null) {
+export async function addSignup(
+  email: string,
+  trade: string | null,
+  size: string | null,
+  opts?: AddSignupOptions,
+) {
   const token = crypto.randomUUID();
+  const sql = getSql();
   if (!sql) {
     console.log("[waitlist] no DATABASE_URL, signup not stored:", { email, trade, size });
   } else {
@@ -25,11 +52,13 @@ export async function addSignup(email: string, trade: string | null, size: strin
       returning id`;
     if (rows.length === 0) return; // already confirmed, don't mail again
   }
-  await sendConfirmation(email, `${SITE_URL}/bestaetigen/?token=${token}`);
+  const send = opts?.sendMail ?? sendConfirmation;
+  await send(email, `${SITE_URL}/bestaetigen/?token=${token}`);
 }
 
 /** Returns true if the token belonged to an unconfirmed signup. */
 export async function confirmSignup(token: string) {
+  const sql = getSql();
   if (!sql) {
     console.log("[waitlist] no DATABASE_URL, confirmation not stored:", token);
     return true;
