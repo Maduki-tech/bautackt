@@ -1,6 +1,8 @@
-// Placeholders until the domain is bought. Set the real values in Vercel env vars.
-export const SITE_URL = (process.env.SITE_URL ?? "http://localhost:3000").replace(/\/+$/, "");
-export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "hallo@example.com";
+export const SITE_URL = (
+  process.env.SITE_URL ??
+  (process.env.NODE_ENV === "production" ? "https://bautackt.de" : "http://localhost:3000")
+).replace(/\/+$/, "");
+export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "info@bautackt.de";
 export const MAIL_FROM = process.env.MAIL_FROM ?? `Bautackt <${CONTACT_EMAIL}>`;
 
 // Waitlist dropdown options, shared by the form and the server-side check.
