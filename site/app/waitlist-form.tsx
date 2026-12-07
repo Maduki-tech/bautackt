@@ -44,13 +44,28 @@ export function WaitlistForm() {
       </div>
       {/* Honeypot: hidden from people, bots fill it. */}
       <input name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
+      <label className="flex items-start gap-2.5 text-xs leading-relaxed text-soft">
+        <input
+          name="consent"
+          type="checkbox"
+          required
+          className="mt-0.5 h-4 w-4 shrink-0 rounded-ui-sm border-line accent-signal"
+        />
+        <span>
+          Ich willige ein, dass Bautackt meine Angaben speichert und mich per E-Mail über den Start von Bautackt
+          informiert. Die{" "}
+          <Link href="/datenschutz/" className="text-ink underline underline-offset-2">
+            Datenschutzerklärung
+          </Link>{" "}
+          habe ich zur Kenntnis genommen. Diese Einwilligung kann ich jederzeit widerrufen.
+        </span>
+      </label>
       {state.status === "error" && <p role="alert" className="rounded-ui-sm border-2 border-signal bg-white p-2 text-sm font-medium text-signal-dark">{state.message}</p>}
       <button disabled={pending} className={`${buttonClass} w-full py-3.5`}>
         {pending ? "Wird gesendet …" : "Auf die Warteliste"}
       </button>
       <p className="text-xs text-soft">
-        Kostenlos und unverbindlich. Du bekommst eine Bestätigungs-E-Mail. Details in der{" "}
-        <Link href="/datenschutz/" className="underline">Datenschutzerklärung</Link>.
+        Kostenlos und unverbindlich. Du bekommst eine Bestätigungs-E-Mail.
       </p>
     </form>
   );
@@ -108,6 +123,22 @@ export function WaitlistInline({ surface = "light" }: { surface?: "light" | "sig
           {pending ? "Wird gesendet …" : "Auf die Warteliste"}
         </button>
       </div>
+      <label className={`mt-3 flex items-start gap-2.5 text-xs leading-relaxed ${onSignal ? "text-white/95" : "text-soft"}`}>
+        <input
+          name="consent"
+          type="checkbox"
+          required
+          className={`mt-0.5 h-4 w-4 shrink-0 rounded-ui-sm ${onSignal ? "accent-ink" : "border-line accent-signal"}`}
+        />
+        <span>
+          Ich willige ein, dass Bautackt meine Angaben speichert und mich per E-Mail über den Start von Bautackt
+          informiert. Die{" "}
+          <Link href="/datenschutz/" className="underline underline-offset-2">
+            Datenschutzerklärung
+          </Link>{" "}
+          habe ich zur Kenntnis genommen. Diese Einwilligung kann ich jederzeit widerrufen.
+        </span>
+      </label>
       {state.status === "error" && (
         <p
           role="alert"
@@ -120,12 +151,8 @@ export function WaitlistInline({ surface = "light" }: { surface?: "light" | "sig
           {state.message}
         </p>
       )}
-      <p className={`mt-3 text-xs ${onSignal ? "text-white/90" : "text-soft"}`}>
-        Kostenlos und unverbindlich. Du bekommst eine Bestätigungs-E-Mail. Details in der{" "}
-        <Link href="/datenschutz/" className="underline underline-offset-2">
-          Datenschutzerklärung
-        </Link>
-        .
+      <p className={`mt-2 text-xs ${onSignal ? "text-white/90" : "text-soft"}`}>
+        Kostenlos und unverbindlich. Du bekommst eine Bestätigungs-E-Mail.
       </p>
     </form>
   );

@@ -33,6 +33,16 @@ export type AddSignupOptions = {
   sendMail?: (to: string, link: string) => Promise<void>;
 };
 
+export const UNCONFIRMED_RETENTION_DAYS = 14;
+
+/** Deletes unconfirmed signups older than UNCONFIRMED_RETENTION_DAYS. */
+export async function purgeExpiredUnconfirmed(sql: Sql) {
+  await sql`
+    delete from waitlist
+    where confirmed_at is null
+      and created_at < now() - make_interval(days => ${UNCONFIRMED_RETENTION_DAYS})`;
+}
+
 /** Stores an unconfirmed signup and mails the double opt-in link. Already confirmed addresses are left alone. */
 export async function addSignup(
   email: string,
@@ -45,9 +55,14 @@ export async function addSignup(
   if (!sql) {
     console.log("[waitlist] no DATABASE_URL, signup not stored:", { email, trade, size });
   } else {
+    await purgeExpiredUnconfirmed(sql);
     const rows = await sql`
       insert into waitlist (email, trade, size, token) values (${email}, ${trade}, ${size}, ${token})
-      on conflict (email) do update set trade = excluded.trade, size = excluded.size, token = excluded.token
+      on conflict (email) do update set
+        trade = excluded.trade,
+        size = excluded.size,
+        token = excluded.token,
+        created_at = now()
         where waitlist.confirmed_at is null
       returning id`;
     if (rows.length === 0) return; // already confirmed, don't mail again
@@ -56,15 +71,21 @@ export async function addSignup(
   await send(email, `${SITE_URL}/bestaetigen/?token=${token}`);
 }
 
-/** Returns true if the token belonged to an unconfirmed signup. */
+/** Returns true if the token belonged to an unconfirmed signup within the retention window. */
 export async function confirmSignup(token: string) {
   const sql = getSql();
   if (!sql) {
     console.log("[waitlist] no DATABASE_URL, confirmation not stored:", token);
     return true;
   }
-  // shortcut: tokens never expire, add an expiry if old links become a problem.
-  const rows = await sql`update waitlist set confirmed_at = now() where token = ${token} and confirmed_at is null returning id`;
+  await purgeExpiredUnconfirmed(sql);
+  const rows = await sql`
+    update waitlist
+    set confirmed_at = now()
+    where token = ${token}
+      and confirmed_at is null
+      and created_at >= now() - make_interval(days => ${UNCONFIRMED_RETENTION_DAYS})
+    returning id`;
   return rows.length > 0;
 }
 

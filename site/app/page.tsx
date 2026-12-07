@@ -74,7 +74,7 @@ const faqs = [
   },
   {
     q: "Wo liegen meine Daten?",
-    a: "In Rechenzentren in Deutschland bzw. der EU.",
+    a: "Die fertige Bautackt-App speichert Betriebs- und Rechnungsdaten ausschließlich in Rechenzentren in Deutschland bzw. der EU. Für diese Wartelisten-Website liegen die Einträge in Frankfurt; Hosting und E-Mail-Versand laufen über US-Anbieter mit DPF und Standardvertragsklauseln (Details in der Datenschutzerklärung).",
   },
 ];
 

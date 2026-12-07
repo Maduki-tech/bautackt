@@ -97,6 +97,7 @@ describe("waitlist browser E2E", () => {
 
       const form = page.locator("form").first();
       await form.locator('input[name="email"]').fill(email);
+      await form.locator('input[name="consent"]').check();
       await form.getByRole("button", { name: "Auf die Warteliste" }).click();
 
       await page.getByText("Fast geschafft.").first().waitFor({ timeout: 10_000 });
@@ -179,6 +180,7 @@ describe("waitlist browser E2E", () => {
       await page.locator('input[name="email"]').fill(email);
       await page.locator('select[name="trade"]').selectOption("SHK");
       await page.locator('select[name="size"]').selectOption("2 bis 5");
+      await page.locator('input[name="consent"]').check();
       await page.getByRole("button", { name: "Auf die Warteliste" }).click();
 
       await page.getByText("Fast geschafft.").waitFor({ timeout: 10_000 });
@@ -188,6 +190,21 @@ describe("waitlist browser E2E", () => {
       assert.equal(rows[0].trade, "SHK");
       assert.equal(rows[0].size, "2 bis 5");
       assert.equal(rows[0].confirmed_at, null);
+    } finally {
+      await page.close();
+    }
+  });
+
+  test("legal pages render real Impressum and Datenschutzerklärung content", async () => {
+    const page = await browser.newPage();
+    try {
+      await page.goto(`${BASE_URL}/impressum/`, { waitUntil: "networkidle" });
+      await page.getByRole("heading", { name: "Angaben gemäß § 5 DDG" }).waitFor({ timeout: 10_000 });
+      assert.equal(await page.getByText("Folgt in Kürze.").count(), 0);
+
+      await page.goto(`${BASE_URL}/datenschutz/`, { waitUntil: "networkidle" });
+      await page.getByRole("heading", { name: "3. Warteliste (Double-Opt-In)" }).waitFor({ timeout: 10_000 });
+      assert.equal(await page.getByText("Folgt in Kürze.").count(), 0);
     } finally {
       await page.close();
     }

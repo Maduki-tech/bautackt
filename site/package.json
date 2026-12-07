@@ -11,7 +11,7 @@
     "build": "node db/migrate.mjs && next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "bun test lib/blog.test.ts lib/rss.test.ts lib/waitlist.test.ts",
+    "test": "bun test lib/blog.test.ts lib/legal.test.ts lib/rss.test.ts lib/waitlist.test.ts",
     "test:integration": "bun run db:up && bun test lib/waitlist.integration.test.ts",
     "test:e2e": "bun run db:up && bun run build && bun test e2e/waitlist.e2e.test.ts",
     "test:all": "bun run test && bun run test:integration && bun run test:e2e"

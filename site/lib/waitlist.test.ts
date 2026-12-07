@@ -44,9 +44,19 @@ describe("signup action validation", () => {
   test("returns German validation error for invalid emails", async () => {
     const form = new FormData();
     form.set("email", "ungueltig");
+    form.set("consent", "on");
 
     const res = await signup({ status: "idle" }, form);
     assert.equal(res.status, "error");
     assert.match(res.message ?? "", /gültige E-Mail-Adresse/);
+  });
+
+  test("returns German validation error when consent checkbox is not checked", async () => {
+    const form = new FormData();
+    form.set("email", "meister@shk-weber.de");
+
+    const res = await signup({ status: "idle" }, form);
+    assert.equal(res.status, "error");
+    assert.match(res.message ?? "", /Einwilligung/);
   });
 });

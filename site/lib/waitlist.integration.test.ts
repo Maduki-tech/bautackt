@@ -129,6 +129,7 @@ describe("waitlist Postgres integration", () => {
     form.set("email", `  ${email.toUpperCase()}  `);
     form.set("trade", "SHK");
     form.set("size", "999");
+    form.set("consent", "on");
     assert.deepEqual(await signup({ status: "idle" }, form), { status: "ok" });
 
     const [stored] = await adminSql`select email, trade, size, token, confirmed_at from waitlist where email = ${email}`;
@@ -142,5 +143,29 @@ describe("waitlist Postgres integration", () => {
     confirmForm.set("token", stored.token);
     assert.equal(await confirm(null, confirmForm), true);
     assert.equal(await confirm(null, confirmForm), false);
+  });
+
+  test("rejects expired unconfirmed tokens and lazily deletes expired unconfirmed rows", async () => {
+    const expiredEmail = testEmail("expired-unconfirmed");
+    const confirmedOldEmail = testEmail("old-confirmed");
+
+    await addSignup(expiredEmail, "SHK", "1", { sendMail: async () => {} });
+    await addSignup(confirmedOldEmail, "SHK", "1", { sendMail: async () => {} });
+    const [confirmedRow] = await adminSql`select token from waitlist where email = ${confirmedOldEmail}`;
+    assert.equal(await confirmSignup(confirmedRow.token), true);
+
+    const [expiredRow] = await adminSql`select token from waitlist where email = ${expiredEmail}`;
+    await adminSql`
+      update waitlist
+      set created_at = now() - interval '15 days'
+      where email in (${expiredEmail}, ${confirmedOldEmail})`;
+
+    assert.equal(await confirmSignup(expiredRow.token), false);
+
+    const expiredAfter = await adminSql`select id from waitlist where email = ${expiredEmail}`;
+    assert.equal(expiredAfter.length, 0);
+
+    const confirmedAfter = await adminSql`select id from waitlist where email = ${confirmedOldEmail}`;
+    assert.equal(confirmedAfter.length, 1);
   });
 });

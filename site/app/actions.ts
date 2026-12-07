@@ -9,6 +9,9 @@ export async function signup(_prev: SignupState, form: FormData): Promise<Signup
   if (form.get("website")) return { status: "ok" }; // honeypot: bots fill the hidden field
   const email = String(form.get("email") ?? "").trim().toLowerCase();
   if (!validEmail(email)) return { status: "error", message: "Bitte gib eine gültige E-Mail-Adresse ein." };
+  if (form.get("consent") !== "on") {
+    return { status: "error", message: "Bitte bestätige deine Einwilligung zur Warteliste." };
+  }
   try {
     await addSignup(email, pick(String(form.get("trade")), TRADES), pick(String(form.get("size")), SIZES));
     return { status: "ok" };
